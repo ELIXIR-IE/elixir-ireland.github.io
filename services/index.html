@@ -2,7 +2,7 @@
 layout: default
 title: Services - ELIXIR Ireland
 description: Find bioinformatics databases, software, workflows, compute and standards from ELIXIR Ireland member institutes, including services in the ELIXIR Europe catalogue.
-css_file: /assets/css/services.css?v=4
+css_file: /assets/css/services.css?v=5
 ---
 {%- assign cat = site.data.services -%}
 {%- assign all = cat.services -%}
@@ -12,7 +12,7 @@ css_file: /assets/css/services.css?v=4
 <section class="page-hero svc-hero">
   <div class="page-hero-content">
     <h1>Services &amp; Resources</h1>
-    <p class="lead">Tools, data and compute from Irish ELIXIR institutes.</p>
+    <p class="lead">Tools, data, training, standards, and compute from Irish ELIXIR institutes</p>
   </div>
 </section>
 
@@ -49,8 +49,11 @@ css_file: /assets/css/services.css?v=4
         {%- for s in europe_list -%}
         <li>
           <a class="svc-tile" href="#svc-{{ s.id }}" data-jump="{{ s.id }}">
+            {%- assign k0 = s.institutes | first -%}{%- assign ilogo = cat.institutes[k0].logo -%}
             {%- if s.logo -%}
             <span class="svc-tile__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></span>
+            {%- elsif ilogo -%}
+            <span class="svc-tile__logo svc-instlogo" title="{{ cat.institutes[k0].name }}"><img src="/assets/images/services/{{ ilogo }}" alt="" loading="lazy" /></span>
             {%- else -%}
             <span class="svc-tile__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</span>
             {%- endif -%}
@@ -81,7 +84,6 @@ css_file: /assets/css/services.css?v=4
           <button type="button" class="svc-seg__btn" data-listing="all" aria-pressed="true">All</button>
           <button type="button" class="svc-seg__btn" data-listing="europe" aria-pressed="false">★ ELIXIR Europe</button>
           <button type="button" class="svc-seg__btn" data-listing="ireland" aria-pressed="false">ELIXIR Ireland</button>
-          <button type="button" class="svc-seg__btn" data-listing="new" aria-pressed="false">New</button>
         </div>
       </div>
       <div class="svc-toolbar__row">
@@ -133,10 +135,12 @@ css_file: /assets/css/services.css?v=4
             data-type="{{ s.type }}" data-area="{{ s.area }}"
             data-inst="{{ s.institutes | join: ' ' }}"
             data-listing="{% if s.europe %}europe{% else %}ireland{% endif %}"
-            data-new="{% if s.new %}1{% else %}0{% endif %}"
             data-search="{{ s.name | append: ' ' | append: s.description | append: ' ' | append: s.platform | append: ' ' | append: tlabel.label | append: ' ' | append: a.label | append: ' ' | append: inst_text | downcase | escape }}">
+            {%- assign k0 = s.institutes | first -%}{%- assign ilogo = cat.institutes[k0].logo -%}
             {%- if s.logo -%}
             <div class="svc-card__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></div>
+            {%- elsif ilogo -%}
+            <div class="svc-card__logo svc-instlogo" title="{{ cat.institutes[k0].name }}"><img src="/assets/images/services/{{ ilogo }}" alt="{{ cat.institutes[k0].short }}" loading="lazy" /></div>
             {%- else -%}
             <div class="svc-card__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</div>
             {%- endif -%}
@@ -144,7 +148,6 @@ css_file: /assets/css/services.css?v=4
               <h3 class="svc-card__title">
                 <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
                 {%- if s.europe %} <span class="svc-badge svc-badge--europe" title="In the ELIXIR Europe catalogue">★ ELIXIR Europe</span>{% endif -%}
-                {%- if s.new %} <span class="svc-badge svc-badge--new">New</span>{% endif -%}
               </h3>
               <p class="svc-card__desc">{{ s.description }}</p>
               <div class="svc-card__foot">

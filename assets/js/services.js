@@ -32,6 +32,7 @@
     var params = new URLSearchParams(window.location.search);
     state.q = params.get('q') || '';
     state.listing = params.get('listing') || 'all';
+    if (['all', 'europe', 'ireland'].indexOf(state.listing) === -1) state.listing = 'all';
     state.types = (params.get('type') || '').split(',').filter(Boolean);
     state.inst = params.get('inst') || '';
 
@@ -46,7 +47,6 @@
     function matches(card) {
       if (state.listing === 'europe' && card.dataset.listing !== 'europe') return false;
       if (state.listing === 'ireland' && card.dataset.listing !== 'ireland') return false;
-      if (state.listing === 'new' && card.dataset.new !== '1') return false;
       if (state.types.length && state.types.indexOf(card.dataset.type) === -1) return false;
       if (state.inst && (' ' + card.dataset.inst + ' ').indexOf(' ' + state.inst + ' ') === -1) return false;
       if (state.q) {

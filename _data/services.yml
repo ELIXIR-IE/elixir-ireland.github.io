@@ -15,9 +15,8 @@
 #   role        operated     = the Irish institute(s) run / develop it
 #               contribution = an international resource Irish partners contribute to
 #   europe      true if listed in the ELIXIR Europe services catalogue for Ireland
-#   new         true to show a "New" badge (remove after ~6 months)
 #   logo        optional, path under /assets/images/services/ - use the service's own
-#               logo only. No logo? Leave it out: a lettered tile is drawn instead.
+#               logo only. No logo? Leave it out: the first institute's logo is shown.
 #   short       optional shorter name for the ELIXIR Europe logo tile
 #   mono        optional 2-3 letters for that tile (default: first two letters)
 #   status      optional: "coming-soon"
@@ -43,12 +42,12 @@ recommended:
   - { name: "WorkflowHub", url: "https://workflowhub.eu/",           logo: workflowhub.svg, tagline: "Share workflows" }
 
 institutes:
-  ul:      { short: "UL",                  name: "University of Limerick",              url: "https://www.ul.ie/" }
-  ucd:     { short: "UCD",                 name: "University College Dublin",           url: "https://www.ucd.ie/" }
-  galway:  { short: "University of Galway", name: "University of Galway",               url: "https://www.universityofgalway.ie/" }
-  ucc:     { short: "UCC",                 name: "University College Cork",             url: "https://www.ucc.ie/en/" }
-  rcsi:    { short: "RCSI",                name: "RCSI University of Medicine and Health Sciences", url: "https://www.rcsi.com/" }
-  ichec:   { short: "ICHEC",               name: "Irish Centre for High-End Computing", url: "https://www.ichec.ie/" }
+  ul:      { short: "UL",                  name: "University of Limerick",              url: "https://www.ul.ie/", logo: inst-ul.png }
+  ucd:     { short: "UCD",                 name: "University College Dublin",           url: "https://www.ucd.ie/", logo: inst-ucd.png }
+  galway:  { short: "University of Galway", name: "University of Galway",               url: "https://www.universityofgalway.ie/", logo: inst-galway.png }
+  ucc:     { short: "UCC",                 name: "University College Cork",             url: "https://www.ucc.ie/en/", logo: inst-ucc.png }
+  rcsi:    { short: "RCSI",                name: "RCSI University of Medicine and Health Sciences", url: "https://www.rcsi.com/", logo: inst-rcsi.png }
+  ichec:   { short: "ICHEC",               name: "Irish Centre for High-End Computing", url: "https://www.ichec.ie/", logo: ichec.jpg }
   hub:     { short: "ELIXIR Hub",          name: "ELIXIR Hub (pan-European)",           url: "https://elixir-europe.org/" }
 
 types:
@@ -164,7 +163,6 @@ services:
     platform: "R · Bioconductor"
     institutes: [ucc] # CHECK (author G. Carancini)
     role: operated
-    new: true
     mono: "TP"
     links: { biotools: bioconductor-terapadog, source: "https://github.com/Gionmattia/terapadog" }
 
@@ -177,7 +175,6 @@ services:
     platform: "Nextflow · nf-core"
     institutes: [galway]
     role: operated
-    new: true
     logo: nf-core-circrna.png
     links: { biotools: nf-core_circrna, source: "https://github.com/nf-core/circrna" }
 
@@ -190,7 +187,6 @@ services:
     platform: "Python · PyPI"
     institutes: [galway]
     role: operated
-    new: true
     logo: pycircdb.png
     links: { source: "https://github.com/BarryDigby/pycircdb" }
 
@@ -216,7 +212,6 @@ services:
     platform: "Web application"
     institutes: [ucd]
     role: operated
-    new: true
     mono: "PM"
     links: { source: "https://github.com/cancergenetics/context_specific_paralog_SL" }
 
@@ -229,7 +224,6 @@ services:
     platform: "Nextflow · nf-core"
     institutes: [ucd]
     role: contribution
-    new: true
     logo: nf-core-crisprseq.png
     links: { workflowhub: 975, source: "https://github.com/nf-core/crisprseq" }
 
@@ -242,7 +236,6 @@ services:
     platform: "R"
     institutes: [ucd] # CHECK
     role: operated
-    new: true
 
   - id: context-specific-paralog-sl
     name: "context_specific_paralog_SL"
@@ -253,7 +246,6 @@ services:
     platform: "Python · Jupyter"
     institutes: [ucd]
     role: operated
-    new: true
     mono: "SL"
 
   - id: benchmarking-gi-scores
@@ -265,7 +257,6 @@ services:
     platform: "Python · R"
     institutes: [ucd]
     role: operated
-    new: true
     mono: "GI"
 
   - id: brca-core
@@ -300,7 +291,6 @@ services:
     platform: "Nextflow · Apptainer"
     institutes: [ul]
     role: operated
-    new: true
     mono: "dB"
     links: { workflowhub: 1769, source: "https://github.com/michaelplynch/demux_pipeline" }
 
@@ -335,7 +325,6 @@ services:
     platform: "R · Bioconductor"
     institutes: [galway]
     role: operated
-    new: true
     mono: "CC"
     links: { biotools: ccplotr, source: "https://github.com/Sarah145/CCPlotR" }
 
@@ -416,7 +405,6 @@ services:
     institutes: [ul, rcsi]
     role: contribution
     europe: true
-    new: true
     logo: gdi.svg
     links: { fairsharing: FAIRsharing.6fba91, tess: "Beacon", extra_label: "Beacon", extra_url: "https://genomebeacons.org/" }
 
@@ -429,7 +417,6 @@ services:
     platform: "Nextflow"
     institutes: [galway] # CHECK
     role: operated
-    new: true
     mono: "HLA"
 
   - id: inferrecom
@@ -441,7 +428,6 @@ services:
     platform: "R · Bioconductor"
     institutes: [ucd]
     role: operated
-    new: true
     mono: "iR"
     links: { biotools: bioconductor-inferrecom }
 
@@ -480,7 +466,6 @@ services:
     institutes: [ucd]
     role: operated
     europe: true
-    new: true
     mono: "Pe"
 
   - id: autopeptideml
@@ -623,7 +608,6 @@ services:
     platform: "Snakemake plugin · Python"
     institutes: [galway] # CHECK (author S. Smith)
     role: operated
-    new: true
     mono: "SM"
     links: { source: "https://github.com/SSmith-NUIG/snakemake-executor-plugin-aws-batch-flex" }
 
@@ -648,9 +632,8 @@ services:
     area: infra
     type: standard
     platform: "Reporting standard · registry"
-    institutes: [ul]
+    institutes: [ul, galway, ucd]
     role: contribution
     europe: true
-    new: true
     logo: dome.svg
     links: { biotools: dome_registry, fairsharing: FAIRsharing.cf62c2, tess: "DOME", extra_label: "DOME Registry", extra_url: "https://registry.dome-ml.org/" }
