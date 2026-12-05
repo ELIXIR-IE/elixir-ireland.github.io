@@ -6,7 +6,6 @@ css_file: /assets/css/services.css?v=7
 ---
 {%- assign cat = site.data.services -%}
 {%- assign all = cat.services -%}
-{%- assign europe_list = all | where: "europe", true -%}
 {%- capture arrow -%}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>{%- endcapture -%}
 
 <section class="page-hero svc-hero">
@@ -31,30 +30,6 @@ css_file: /assets/css/services.css?v=7
           <a class="svc-rec__item" data-logo="{{ r.name | downcase }}" href="{{ r.url }}" target="_blank" rel="noopener">
             <img src="/assets/images/services/{{ r.logo }}" alt="{{ r.name }}" loading="lazy" />
             <span>{{ r.tagline }}</span>
-          </a>
-        </li>
-        {%- endfor -%}
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<!-- Band 2: Irish services in the ELIXIR Europe catalogue -->
-<section class="svc-band svc-band--eu">
-  <div class="container">
-    <div class="svc-featured">
-      <h2 class="svc-h2"><span class="svc-star" aria-hidden="true">★</span> Irish services in the ELIXIR Europe catalogue</h2>
-      <ul class="svc-featured__tiles">
-        {%- for s in europe_list -%}
-        <li>
-          <a class="svc-tile" href="#svc-{{ s.id }}" data-jump="{{ s.id }}">
-            {%- if s.logo -%}
-            <span class="svc-tile__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></span>
-            {%- else -%}
-            <span class="svc-tile__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</span>
-            {%- endif -%}
-            <span class="svc-tile__name">{{ s.short | default: s.name }}</span>
           </a>
         </li>
         {%- endfor -%}
