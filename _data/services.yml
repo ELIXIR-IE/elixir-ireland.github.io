@@ -53,7 +53,7 @@ institutes:
 types:
   - { key: database, label: "Data resources" }
   - { key: web,      label: "Web tools & servers" }
-  - { key: software, label: "Software packages" }
+  - { key: software, label: "Software tools" }
   - { key: workflow, label: "Workflows & pipelines" }
   - { key: compute,  label: "Compute & infrastructure" }
   - { key: standard, label: "Standards & guidelines" }
@@ -395,18 +395,33 @@ services:
     role: operated
 
   # ── Human genetics & genomic data ───────────────────────────────────────
-  - id: gdi-beacon
-    name: "GDI & Beacon"
-    url: "https://gdi.onemilliongenomes.eu/"
-    description: "Federated European genomic data access."
+  - id: gdi-ireland
+    name: "GDI Ireland node"
+    short: "GDI Ireland"
+    url: "https://genomicdata.ie/technical/index.html"
+    description: "Ireland's node of European genomic data infrastructure."
     area: human
     type: compute
-    platform: "Federated data infrastructure"
+    platform: "Federated data infrastructure · FAIR Data Point"
     institutes: [ul, rcsi]
-    role: contribution
+    role: operated
     europe: true
-    logo: gdi.svg
-    links: { fairsharing: FAIRsharing.6fba91, tess: "Beacon", extra_label: "Beacon", extra_url: "https://genomebeacons.org/" }
+    logo: gdi-ireland.png
+    links: { source: "https://github.com/GenomicDataInfrastructure", extra_label: "FAIR Data Point", extra_url: "https://fdp-gdi.ul.ie/" }
+
+  - id: beacon-ireland
+    name: "GDI Ireland Beacon"
+    short: "GDI Ireland Beacon"
+    url: "https://beacon.ul.ie/"
+    description: "Query Irish genomic data (GA4GH Beacon v2)."
+    area: human
+    type: database
+    platform: "GA4GH Beacon v2 · simulated data for now"
+    institutes: [ul]
+    role: operated
+    europe: true
+    mono: "Be"
+    links: { fairsharing: FAIRsharing.6fba91, tess: "Beacon", extra_label: "Beacon docs", extra_url: "https://docs.genomebeacons.org/" }
 
   - id: nf-hlamajority
     name: "nf-hlamajority"

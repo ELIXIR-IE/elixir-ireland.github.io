@@ -153,6 +153,7 @@ css_file: /assets/css/services.css?v=6
                 {%- if L.workflowhub %}<a class="svc-reg" href="https://workflowhub.eu/workflows/{{ L.workflowhub }}" target="_blank" rel="noopener">WorkflowHub</a>{% endif -%}
                 {%- if L.tess %}<a class="svc-reg" href="https://tess.elixir-europe.org/search?q={{ L.tess | url_encode }}" target="_blank" rel="noopener">TeSS</a>{% endif -%}
                 {%- if L.source %}<a class="svc-reg" href="{{ L.source }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+                {%- if L.extra_url %}<a class="svc-reg" href="{{ L.extra_url }}" target="_blank" rel="noopener">{{ L.extra_label }}</a>{% endif -%}
                 {%- endif -%}
               </div>
             </div>
