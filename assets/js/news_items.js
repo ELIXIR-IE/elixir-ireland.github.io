@@ -1,5 +1,12 @@
 const newsItems = [
   {
+    title: "FE-EOSC.IE advances Ireland's journey towards the EOSC Federation",
+    date: "2026-11-30",
+    summary: "The EOSC Gravity funded FE-EOSC.IE project has delivered a Project Charter for a candidate Irish EOSC Node, with ELIXIR Ireland leading the charter use cases. Story by Gavin Farrell (ELIXIR Ireland, UL), published by the EOSC Association.",
+    image: "/assets/images/fe-eosc-ie-federation-2026.webp",
+    link: "/news/fe-eosc-ie-eosc-federation/"
+  },
+  {
     title: "DCU hosts VIBE 2026, the all-island bioinformatics meeting",
     date: "2026-12-05",
     summary: "Dublin City University hosted VIBE 2026 on 3 December, organised by new ELIXIR Ireland Management Board member Daniel Murphy. ELIXIR Ireland sponsored the keynote by Prof. Mary J. O'Connell.",
