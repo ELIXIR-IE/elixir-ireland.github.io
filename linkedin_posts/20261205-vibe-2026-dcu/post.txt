@@ -1,16 +1,14 @@
-🧬 Congratulations to 𝗗𝗮𝗻𝗶𝗲𝗹 𝗠𝘂𝗿𝗽𝗵𝘆 and the VIBE team on a brilliant 𝗩𝗜𝗕𝗘 𝟮𝟬𝟮𝟲 at DCU!
+🧬 𝗗𝘂𝗯𝗹𝗶𝗻 𝗖𝗶𝘁𝘆 𝗨𝗻𝗶𝘃𝗲𝗿𝘀𝗶𝘁𝘆 hosted 𝗩𝗜𝗕𝗘 𝟮𝟬𝟮𝟲, the all-island bioinformatics meeting, on 3 December.
 
-The Virtual Institute of Bioinformatics and Evolution brought the island's bioinformatics community together on 3 December for a full day of talks, posters and conversation.
+The meeting was organised by Daniel Murphy, Assistant Professor in Computational Biology at DCU and DCU's new representative on the 𝗘𝗟𝗜𝗫𝗜𝗥 𝗜𝗿𝗲𝗹𝗮𝗻𝗱 Management Board.
 
-Daniel, Assistant Professor in Computational Biology at DCU, hosted the meeting just weeks after joining the ELIXIR Ireland Management Board as DCU's new representative.
+ELIXIR Ireland sponsored the keynote by 𝗣𝗿𝗼𝗳. 𝗠𝗮𝗿𝘆 𝗝. 𝗢'𝗖𝗼𝗻𝗻𝗲𝗹𝗹, evolutionary genomicist and former SMBE councillor, who first hosted VIBE at DCU nearly 17 years ago.
 
-𝗘𝗟𝗜𝗫𝗜𝗥 𝗜𝗿𝗲𝗹𝗮𝗻𝗱 was proud to support the keynote by 𝗣𝗿𝗼𝗳. 𝗠𝗮𝗿𝘆 𝗝. 𝗢'𝗖𝗼𝗻𝗻𝗲𝗹𝗹, who first hosted VIBE at DCU nearly 17 years ago.
-
-📊 Pilib Ó Broin (University of Galway) also presented our new national survey dashboard, built by Stephen Smith.
+📊 Deputy Head of Node Pilib Ó Broin (University of Galway) presented the new national survey dashboard. In the survey, 71% of respondents rated national compute provision as poor.
 
 Photos: Maria Doyle and VIBE Ireland.
 
-🔗 Read the story:
+🔗 Full report:
 https://elixir-ireland.ie/news/vibe-2026-dcu/
 
-#ELIXIRIreland #VIBE2026 #Bioinformatics #Genomics #LifeSciences
+#ELIXIRIreland #VIBE2026 #Bioinformatics #ResearchInfrastructure #LifeSciences
