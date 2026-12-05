@@ -1,0 +1,670 @@
+# ELIXIR Ireland service catalogue
+# ----------------------------------------------------------------------------
+# Single source of truth for /services/. The page renders every entry below
+# with Liquid; assets/js/services.js only filters what is already rendered.
+#
+# To add a service, copy an entry and fill in:
+#   id          unique, lowercase, hyphenated (used as the #anchor: /services/#svc-<id>)
+#   name        display name
+#   url         primary link (the "Open" button)
+#   description one or two plain sentences, no HTML
+#   area        key from `areas` below (the section it is grouped under)
+#   type        key from `types` below (the "service type" filter)
+#   platform    short free text, e.g. "R · Bioconductor", "Nextflow · nf-core"
+#   institutes  keys from `institutes` below
+#   role        operated     = the Irish institute(s) run / develop it
+#               contribution = an international resource Irish partners contribute to
+#   europe      true if listed in the ELIXIR Europe services catalogue for Ireland
+#   new         true to show a "New" badge (remove after ~6 months)
+#   logo        optional, path under /assets/images/services/ - use the service's own
+#               logo only. No logo? Leave it out: a lettered tile is drawn instead.
+#   short       optional shorter name for the ELIXIR Europe logo tile
+#   mono        optional 2-3 letters for that tile (default: first two letters)
+#   status      optional: "coming-soon"
+#   links       optional registry entries; only add ones that really exist:
+#                 biotools: <bio.tools id>          -> https://bio.tools/<id>
+#                 fairsharing: <FAIRsharing.xxxxxx> -> https://fairsharing.org/<id>
+#                 workflowhub: <workflow number>    -> https://workflowhub.eu/workflows/<n>
+#                 tess: <search text>               -> TeSS search for training on it
+#                 source: <code repository URL>     (when url is not the repo)
+#                 extra_label / extra_url           any one other useful link
+#
+# Entries marked  # CHECK  have an operating institute inferred from authorship
+# that should be confirmed with the developers before publishing.
+# ----------------------------------------------------------------------------
+
+institutes:
+  ul:      { short: "UL",                  name: "University of Limerick",              url: "https://www.ul.ie/" }
+  ucd:     { short: "UCD",                 name: "University College Dublin",           url: "https://www.ucd.ie/" }
+  galway:  { short: "University of Galway", name: "University of Galway",               url: "https://www.universityofgalway.ie/" }
+  ucc:     { short: "UCC",                 name: "University College Cork",             url: "https://www.ucc.ie/en/" }
+  rcsi:    { short: "RCSI",                name: "RCSI University of Medicine and Health Sciences", url: "https://www.rcsi.com/" }
+  ichec:   { short: "ICHEC",               name: "Irish Centre for High-End Computing", url: "https://www.ichec.ie/" }
+  hub:     { short: "ELIXIR Hub",          name: "ELIXIR Hub (pan-European)",           url: "https://elixir-europe.org/" }
+
+types:
+  - { key: database, label: "Databases & portals" }
+  - { key: web,      label: "Web apps & servers" }
+  - { key: software, label: "Software packages" }
+  - { key: workflow, label: "Workflows & pipelines" }
+  - { key: compute,  label: "Compute & infrastructure" }
+  - { key: standard, label: "Standards & guidelines" }
+  - { key: training, label: "Training" }
+
+areas:
+  - key: rna
+    label: "RNA biology & translation"
+    blurb: "Ribosome profiling, RNA editing and circular RNA: the RiboSeq.org family of resources and related tools from Cork and Galway."
+  - key: cancer
+    label: "Cancer genomics & CRISPR screens"
+    blurb: "Genetic dependencies, synthetic lethality and CRISPR screen analysis."
+  - key: singlecell
+    label: "Single-cell & multi-omics analysis"
+    blurb: "Packages and workflows for single-cell data, deconvolution and integrative multi-omics."
+  - key: human
+    label: "Human genetics & genomic data"
+    blurb: "Federated access to human genomic data, genotyping, recombination and immune repertoires."
+  - key: proteins
+    label: "Proteins & peptides"
+    blurb: "Peptide bioactivity prediction and protein motif analysis."
+  - key: phylo
+    label: "Sequence alignment & phylogenetics"
+    blurb: "Multiple sequence alignment and model-based phylogenetics."
+  - key: infra
+    label: "Compute, platforms, standards & training"
+    blurb: "National HPC, open-source platforms, community standards and training."
+
+services:
+
+  # ── RNA biology & translation ───────────────────────────────────────────
+  - id: riboseq-org
+    name: "RiboSeq.org"
+    url: "https://riboseq.org/"
+    description: "A web portal for ribosome profiling (Ribo-Seq) data analysis, bringing together the Ribo-Seq Data Portal, GWIPS-viz, Trips-Viz and RiboGalaxy, with tutorials and a community forum."
+    area: rna
+    type: database
+    platform: "Web portal"
+    institutes: [ucc]
+    role: operated
+    europe: true
+    logo: riboseq-org.png
+    links: { biotools: ribo-seq }
+
+  - id: riboseq-data-portal
+    name: "RiboSeq Data Portal"
+    url: "https://rdp.ucc.ie/"
+    description: "A metadata repository of publicly available ribosome profiling datasets, supporting data-driven discovery in translation regulation."
+    area: rna
+    type: database
+    platform: "Web portal"
+    institutes: [ucc]
+    role: operated
+    logo: riboseq-data-portal.png
+
+  - id: gwips-viz
+    name: "GWIPS-viz"
+    url: "https://gwips.ucc.ie/"
+    description: "A genome browser for visualising public ribosome profiling data aligned to genomes."
+    area: rna
+    type: database
+    platform: "Genome browser"
+    institutes: [ucc]
+    role: operated
+    logo: gwips-viz.png
+    links: { biotools: gwips-viz }
+
+  - id: trips-viz
+    name: "Trips-Viz"
+    url: "https://trips.ucc.ie/"
+    description: "An environment for analysing and visualising public and user-generated ribosome profiling data mapped to transcriptomes."
+    area: rna
+    type: web
+    platform: "Web application"
+    institutes: [ucc]
+    role: operated
+    logo: trips-viz.png
+
+  - id: ribogalaxy
+    name: "RiboGalaxy"
+    url: "https://ribogalaxy.genomicsdatascience.ie/"
+    description: "A Galaxy instance tailored for ribosome profiling data analysis: run Ribo-Seq tools in the browser without installing anything."
+    area: rna
+    type: web
+    platform: "Galaxy"
+    institutes: [ucc]
+    role: operated
+    logo: ribogalaxy.png
+    links: { biotools: ribogalaxy }
+
+  - id: darned
+    name: "DARNED"
+    url: "https://darned.ucc.ie/"
+    description: "A database of RNA editing sites in the human genome."
+    area: rna
+    type: database
+    platform: "Database"
+    institutes: [ucc]
+    role: operated
+
+  - id: terapadog
+    name: "terapadog"
+    url: "https://bioconductor.org/packages/release/bioc/html/terapadog.html"
+    description: "Translational efficiency regulation analysis: runs PADOG gene-set analysis on genes flagged by DeltaTE. Also available inside ReactomeGSA."
+    area: rna
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ucc] # CHECK (author G. Carancini)
+    role: operated
+    new: true
+    mono: "TP"
+    links: { biotools: bioconductor-terapadog, source: "https://github.com/Gionmattia/terapadog" }
+
+  - id: nf-core-circrna
+    name: "nf-core/circrna"
+    url: "https://nf-co.re/circrna/dev/"
+    description: "Community nf-core pipeline for circular RNA quantification, miRNA target prediction and differential expression analysis from total RNA-seq data."
+    area: rna
+    type: workflow
+    platform: "Nextflow · nf-core"
+    institutes: [galway]
+    role: operated
+    new: true
+    logo: nf-core-circrna.png
+    links: { biotools: nf-core_circrna, source: "https://github.com/nf-core/circrna" }
+
+  - id: pycircdb
+    name: "pycircdb"
+    url: "https://pypi.org/project/pycircdb/"
+    description: "Command-line tool that annotates circular RNA coordinates against public circRNA databases and returns annotation tables, sequences, and miRNA and RNA-binding-protein interactions."
+    area: rna
+    type: software
+    platform: "Python · PyPI"
+    institutes: [galway]
+    role: operated
+    new: true
+    logo: pycircdb.png
+    links: { source: "https://github.com/BarryDigby/pycircdb" }
+
+  # ── Cancer genomics & CRISPR screens ────────────────────────────────────
+  - id: cancergd
+    name: "CancerGD"
+    url: "https://www.cancergd.org/"
+    description: "A resource for analysing and interpreting genetic dependencies in cancer, linking CRISPR and RNAi loss-of-function screens to driver-gene mutations."
+    area: cancer
+    type: database
+    platform: "Database"
+    institutes: [ucd]
+    role: operated
+    europe: true
+    mono: "GD"
+
+  - id: paralogmap
+    name: "ParalogMap"
+    url: "https://cancergenetics.github.io/paralogmap/"
+    description: "Paralog Interaction Browser: explore predicted synthetic-lethal dependencies between paralog pairs across cancer cell lines, with disease-specific comparisons."
+    area: cancer
+    type: web
+    platform: "Web application"
+    institutes: [ucd]
+    role: operated
+    new: true
+    mono: "PM"
+    links: { source: "https://github.com/cancergenetics/context_specific_paralog_SL" }
+
+  - id: nf-core-crisprseq
+    name: "nf-core/crisprseq"
+    url: "https://nf-co.re/crisprseq"
+    description: "Community nf-core pipeline for CRISPR data: quality control of gene-editing experiments and gene discovery from pooled knockout and activation screens. UCD researchers are contributors."
+    area: cancer
+    type: workflow
+    platform: "Nextflow · nf-core"
+    institutes: [ucd]
+    role: contribution
+    new: true
+    logo: nf-core-crisprseq.png
+    links: { workflowhub: 975, source: "https://github.com/nf-core/crisprseq" }
+
+  - id: guiderefine
+    name: "GuideRefine"
+    url: "https://github.com/stefanusbernard/GuideRefine"
+    description: "Removes multi-targeting and off-target sgRNAs from CRISPR knockout libraries before MAGeCK analysis."
+    area: cancer
+    type: software
+    platform: "R"
+    institutes: [ucd] # CHECK
+    role: operated
+    new: true
+
+  - id: context-specific-paralog-sl
+    name: "context_specific_paralog_SL"
+    url: "https://github.com/cancergenetics/context_specific_paralog_SL"
+    description: "Code and notebooks for predicting cell-line-specific synthetic lethality between paralog pairs in cancer with a context-specific random forest."
+    area: cancer
+    type: software
+    platform: "Python · Jupyter"
+    institutes: [ucd]
+    role: operated
+    new: true
+    mono: "SL"
+
+  - id: benchmarking-gi-scores
+    name: "Benchmarking-GI-Scores"
+    url: "https://github.com/cancergenetics/Benchmarking-GI-Scores"
+    description: "Benchmark of genetic-interaction scoring methods (such as zdLFC, GEMINI and Orthrus) for finding synthetic lethality in combinatorial CRISPR screens."
+    area: cancer
+    type: software
+    platform: "Python · R"
+    institutes: [ucd]
+    role: operated
+    new: true
+    mono: "GI"
+
+  - id: brca-core
+    name: "BRCA-Core"
+    url: "https://github.com/orgs/cancergenetics/repositories"
+    description: "Identifies protein complexes that are co-regulated in tumour proteomic samples."
+    area: cancer
+    type: software
+    platform: "Python"
+    institutes: [ucd]
+    role: operated
+
+  # ── Single-cell & multi-omics ───────────────────────────────────────────
+  - id: demuxsnp
+    name: "demuxSNP"
+    url: "https://bioconductor.org/packages/release/bioc/html/demuxSNP.html"
+    description: "Demultiplexes single-cell RNA-seq data using both cell hashing and SNP data."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ul]
+    role: operated
+    mono: "dS"
+    links: { biotools: demuxSNP }
+
+  - id: demuxsnp-benchmark
+    name: "demuxSNP benchmarking workflow"
+    url: "https://workflowhub.eu/workflows/1769"
+    description: "Portable workflow for benchmarking genotype-free demultiplexing (souporcell, Vireo) on simulated multiplexed single-cell data, adapted from the demuxSNP benchmark."
+    area: singlecell
+    type: workflow
+    platform: "Nextflow · Apptainer"
+    institutes: [ul]
+    role: operated
+    new: true
+    mono: "dB"
+    links: { workflowhub: 1769, source: "https://github.com/michaelplynch/demux_pipeline" }
+
+  - id: corral
+    name: "corral"
+    url: "https://bioconductor.org/packages/release/bioc/html/corral.html"
+    description: "Correspondence analysis for single-cell data: fast dimensionality reduction and data integration."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ul]
+    role: operated
+    links: { biotools: bioconductor-corral }
+
+  - id: singlecellmultimodal
+    name: "SingleCellMultiModal"
+    url: "https://bioconductor.org/packages/release/data/experiment/html/SingleCellMultiModal.html"
+    description: "Multimodal single-cell datasets packaged for benchmarking and method development."
+    area: singlecell
+    type: database
+    platform: "R · Bioconductor data"
+    institutes: [ul]
+    role: operated
+    mono: "MM"
+
+  - id: ccplotr
+    name: "CCPlotR"
+    url: "https://bioconductor.org/packages/release/bioc/html/CCPlotR.html"
+    description: "Visualises predicted cell–cell interactions from tools such as LIANA, CellPhoneDB and NATMI as heatmaps, dot plots, circos and network plots."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [galway]
+    role: operated
+    new: true
+    mono: "CC"
+    links: { biotools: ccplotr, source: "https://github.com/Sarah145/CCPlotR" }
+
+  - id: mogsa
+    name: "mogsa"
+    url: "https://bioconductor.org/packages/release/bioc/html/mogsa.html"
+    description: "Multi-omics gene set analysis: integrates several omics data types to score gene sets per sample."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ul]
+    role: operated
+    links: { biotools: mogsa }
+
+  - id: made4
+    name: "made4"
+    url: "https://bioconductor.org/packages/release/bioc/html/made4.html"
+    description: "Multivariate analysis of gene expression data, including correspondence analysis and co-inertia analysis of paired datasets."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ul]
+    role: operated
+    links: { biotools: made4 }
+
+  - id: ibbig
+    name: "iBBiG"
+    url: "https://bioconductor.org/packages/release/bioc/html/iBBiG.html"
+    description: "Iterative binary bi-clustering that finds groups of phenotypes across studies associated with similar gene sets."
+    area: singlecell
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ul]
+    role: operated
+    links: { biotools: ibbig }
+
+  - id: cellmix
+    name: "CellMix"
+    url: "http://web.cbio.uct.ac.za/~renaud/CRAN/web/CellMix/"
+    description: "Brings most state-of-the-art deconvolution methods into one extensible framework to explore and disentangle gene expression data from heterogeneous samples."
+    area: singlecell
+    type: software
+    platform: "R"
+    institutes: [galway]
+    role: operated
+    europe: true
+    mono: "CM"
+    links: { biotools: cellmix }
+
+  - id: nmf
+    name: "NMF"
+    url: "https://CRAN.R-project.org/package=NMF"
+    description: "A framework for non-negative matrix factorisation, widely used for clustering and deconvolution of omics data."
+    area: singlecell
+    type: software
+    platform: "R · CRAN"
+    institutes: [galway] # CHECK
+    role: operated
+
+  - id: mrema
+    name: "MREMA"
+    url: "https://github.com/osedo/GSA-MREMA/"
+    description: "Gene set analysis with a mixture of random-effects meta-analysis."
+    area: singlecell
+    type: software
+    platform: "R"
+    institutes: [galway] # CHECK
+    role: operated
+
+  # ── Human genetics & genomic data ───────────────────────────────────────
+  - id: gdi-beacon
+    name: "GDI & Beacon"
+    url: "https://gdi.onemilliongenomes.eu/"
+    description: "The European Genomic Data Infrastructure gives federated, secure access to genomic and linked clinical data across Europe. Beacon v2 (GA4GH) lets researchers discover whether a dataset holds a variant of interest. Irish partners include UL and RCSI."
+    area: human
+    type: compute
+    platform: "Federated data infrastructure"
+    institutes: [ul, rcsi]
+    role: contribution
+    europe: true
+    new: true
+    logo: gdi.svg
+    links: { fairsharing: FAIRsharing.6fba91, tess: "Beacon", extra_label: "Beacon", extra_url: "https://genomebeacons.org/" }
+
+  - id: nf-hlamajority
+    name: "nf-hlamajority"
+    url: "https://github.com/kevinpryan/nf-hlamajority"
+    description: "HLA class I genotyping from exome or genome sequencing. Runs OptiType, Polysolver, Kourami and HLA*LA, then combines their calls by majority or weighted vote."
+    area: human
+    type: workflow
+    platform: "Nextflow"
+    institutes: [galway] # CHECK
+    role: operated
+    new: true
+    mono: "HLA"
+
+  - id: inferrecom
+    name: "inferRecom"
+    url: "https://bioconductor.org/packages/inferRecom"
+    description: "Detects homologous recombination events from nuclear-family genotypes in PLINK binary format."
+    area: human
+    type: software
+    platform: "R · Bioconductor"
+    institutes: [ucd]
+    role: operated
+    new: true
+    mono: "iR"
+    links: { biotools: bioconductor-inferrecom }
+
+  - id: pgs-lmm
+    name: "PGS-LMM"
+    url: "https://github.com/declan93/PGS-LMM/"
+    description: "Calculates a leave-one-chromosome-out polygenic score and includes it as a fixed effect in a linear mixed model run with fastGWA."
+    area: human
+    type: software
+    platform: "Scripts"
+    institutes: [galway] # CHECK
+    role: operated
+    mono: "PG"
+
+  - id: lymanalyzer
+    name: "LymAnalyzer"
+    url: "https://sourceforge.net/projects/lymanalyzer/"
+    description: "Profiles short-read sequences from T cell receptors and immunoglobulins for adaptive immune repertoire studies."
+    area: human
+    type: software
+    platform: "Java"
+    institutes: [galway]
+    role: operated
+    europe: true
+    mono: "Ly"
+    links: { biotools: lymanalyzer }
+
+  # ── Proteins & peptides ─────────────────────────────────────────────────
+  - id: peptide-ucd
+    name: "Peptide UCD"
+    url: "https://peptide.ucd.ie/"
+    description: "The Shields Lab web server for peptide bioinformatics: AutoPeptideML, PeptideRanker, CPPpred, POET, PeptidomeR and more."
+    area: proteins
+    type: web
+    platform: "Web server"
+    institutes: [ucd]
+    role: operated
+    europe: true
+    new: true
+    mono: "Pe"
+
+  - id: autopeptideml
+    name: "AutoPeptideML"
+    url: "https://peptide.ucd.ie/autopeptideML"
+    description: "Automates building machine-learning predictors of peptide bioactivity, with robust evaluation and reproducibility built in."
+    area: proteins
+    type: web
+    platform: "Web server · Python"
+    institutes: [ucd]
+    role: operated
+    mono: "AP"
+
+  - id: slims
+    name: "SLiMs"
+    url: "http://bioware.ucd.ie"
+    description: "Predicts function and secondary structure for proteins, protein motifs and peptides."
+    area: proteins
+    type: web
+    platform: "Web server"
+    institutes: [ucd]
+    role: operated
+
+  # ── Sequence alignment & phylogenetics ──────────────────────────────────
+  - id: clustal-omega
+    name: "Clustal Omega"
+    url: "http://www.clustal.org/omega/"
+    description: "Fast, scalable multiple sequence alignment, available as software and an online server, developed with groups in Germany, the UK and France."
+    area: phylo
+    type: software
+    platform: "C · web server"
+    institutes: [ucd]
+    role: operated
+    europe: true
+    mono: "Ω"
+    links: { biotools: clustalo, tess: "Clustal Omega", extra_label: "EMBL-EBI server", extra_url: "https://www.ebi.ac.uk/jdispatcher/msa/clustalo" }
+
+  - id: modelfinder
+    name: "ModelFinder"
+    url: "http://www.iqtree.org"
+    description: "Fast model selection for phylogenetic analysis of nucleotide and amino-acid sequences, built into IQ-TREE."
+    area: phylo
+    type: software
+    platform: "C++ · IQ-TREE"
+    institutes: [galway] # CHECK (L. Jermiin)
+    role: operated
+    mono: "MF"
+
+  - id: alistat
+    name: "AliStat"
+    url: "https://github.com/thomaskf/AliStat"
+    description: "Quantifies the completeness of multiple sequence alignments used in phylogenetic and phylogenomic research."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+
+  - id: alijack
+    name: "AliJack"
+    url: "https://github.com/thomaskf/AliJack"
+    description: "Randomly samples subsets of sequences from a multiple sequence alignment using the jackknife procedure."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+
+  - id: checkjack
+    name: "CheckJack"
+    url: "https://github.com/thomaskf/CheckJack"
+    description: "Computes jackknife scores from trees inferred from AliJack alignments."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+    mono: "CJ"
+
+  - id: hal-has
+    name: "HAL-HAS"
+    url: "https://github.com/thomaskf/Hal-Has2"
+    description: "Finds optimal models of sequence evolution using mixture models that allow rate heterogeneity across sites and lineages."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+    mono: "HH"
+
+  - id: hetero2
+    name: "Hetero2"
+    url: "https://github.com/thomaskf/Hetero"
+    description: "Simulates nucleotide sequence evolution on phylogenetic trees under heterogeneous Markovian conditions."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+
+  - id: homo
+    name: "Homo"
+    url: "https://github.com/lsjermiin/Homo.v2.1"
+    description: "Tests for compositional heterogeneity across aligned nucleotide, codon or amino-acid sequences."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+
+  - id: saturation
+    name: "SatuRation"
+    url: "https://github.com/lsjermiin/SatuRation.v1.0"
+    description: "Estimates the degree of saturation between two aligned sequences of nucleotides, codons or amino acids."
+    area: phylo
+    type: software
+    platform: "C++"
+    institutes: [galway] # CHECK
+    role: operated
+
+  # ── Compute, platforms, standards & training ────────────────────────────
+  - id: ichec
+    name: "ICHEC"
+    url: "https://www.ichec.ie/"
+    description: "Ireland's national high-performance computing centre: HPC systems, expert support and training for large-scale bioinformatics, genomics and modelling."
+    area: infra
+    type: compute
+    platform: "National HPC"
+    institutes: [ichec]
+    role: operated
+    logo: ichec.jpg
+    links: { tess: "ICHEC" }
+
+  - id: snakemake-aws-batch-flex
+    name: "Snakemake AWS Batch Flex"
+    url: "https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/aws-batch-flex.html"
+    description: "Snakemake executor plugin that runs workflows on AWS Batch with off-the-shelf container images and S3 storage."
+    area: infra
+    type: compute
+    platform: "Snakemake plugin · Python"
+    institutes: [galway] # CHECK (author S. Smith)
+    role: operated
+    new: true
+    mono: "SM"
+    links: { source: "https://github.com/SSmith-NUIG/snakemake-executor-plugin-aws-batch-flex" }
+
+  - id: bioconductor
+    name: "Bioconductor"
+    url: "https://bioconductor.org/"
+    description: "Open-source software for precise and repeatable analysis of biological data, built by an inclusive community of developers and data scientists. Irish researchers develop and maintain many Bioconductor packages."
+    area: infra
+    type: software
+    platform: "R"
+    institutes: [ul] # CHECK
+    role: contribution
+    europe: true
+    logo: bioconductor.svg
+    links: { biotools: bioconductor, fairsharing: FAIRsharing.81ettx, tess: "Bioconductor" }
+
+  - id: dome
+    name: "DOME recommendations & Registry"
+    short: "DOME"
+    url: "https://dome-ml.org/"
+    description: "Community standard for reporting supervised machine learning in biology: Data, Optimisation, Model, Evaluation. The DOME Registry annotates published papers against it. ELIXIR Ireland endorses DOME, and Irish researchers co-author and support it."
+    area: infra
+    type: standard
+    platform: "Reporting standard · registry"
+    institutes: [ul]
+    role: contribution
+    europe: true
+    new: true
+    logo: dome.svg
+    links: { biotools: dome_registry, fairsharing: FAIRsharing.cf62c2, tess: "DOME", extra_label: "DOME Registry", extra_url: "https://registry.dome-ml.org/" }
+
+  - id: tess
+    name: "TeSS training portal"
+    url: "https://tess.elixir-europe.org/"
+    description: "ELIXIR's Training eSupport System: find bioinformatics courses, events and materials from across Europe. A dedicated ELIXIR Ireland collection is in preparation."
+    area: infra
+    type: training
+    platform: "Web portal"
+    institutes: [hub]
+    role: contribution
+    mono: "Te"
+
+  - id: interoperability
+    name: "Interoperability services"
+    url: "/participate/"
+    description: "Standards, protocols and APIs for exchanging and integrating data across Irish and European bioinformatics platforms. Get in touch if you would like to be involved."
+    area: infra
+    type: standard
+    platform: "In development"
+    institutes: []
+    role: operated
+    status: coming-soon
+    mono: "IO"
