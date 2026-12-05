@@ -2,7 +2,7 @@ const newsItems = [
   {
     title: "DCU hosts VIBE 2026, the all-island bioinformatics meeting",
     date: "2026-12-05",
-    summary: "Dublin City University hosted VIBE 2026 on 3 December, organised by Daniel Murphy, DCU's new ELIXIR Ireland Management Board representative. ELIXIR Ireland sponsored the keynote by Prof. Mary J. O'Connell, and Pilib Ó Broin presented the new national life science data infrastructure survey dashboard.",
+    summary: "Dublin City University hosted VIBE 2026 on 3 December, organised by new ELIXIR Ireland Management Board member Daniel Murphy. ELIXIR Ireland sponsored the keynote by Prof. Mary J. O'Connell.",
     image: "/assets/images/vibe-2026-dcu-banner.webp",
     link: "/news/vibe-2026-dcu/"
   },
