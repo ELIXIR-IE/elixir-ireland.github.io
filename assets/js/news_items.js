@@ -1,5 +1,12 @@
 const newsItems = [
   {
+    title: "VIBE 2026 at DCU: congratulations on a great day",
+    date: "2026-12-05",
+    summary: "Congratulations to Daniel Murphy, DCU host and new ELIXIR Ireland Management Board member, and the VIBE team on a successful VIBE 2026. ELIXIR Ireland was proud to support Prof. Mary O'Connell's keynote, and Pilib Ó Broin presented our new national survey dashboard.",
+    image: "/assets/images/vibe-2026-daniel-murphy-podium.webp",
+    link: "/news/vibe-2026-dcu/"
+  },
+  {
     title: "Watch: ELIXIR Ireland onboarding session, welcoming five new member institutes",
     date: "2026-10-25",
     summary: "The recording of our 22 October onboarding session is online: an introduction to VIBE, ELIXIR Europe and ELIXIR Ireland. It also welcomes Dublin City University (DCU), Munster Technological University (MTU), South East Technological University (SETU), Trinity College Dublin (TCD) and Technological University Dublin (TU Dublin), as ELIXIR Ireland grows to ten member institutes. Meet the new Management Board members.",
