@@ -52,7 +52,7 @@ institutes:
 
 types:
   - { key: database, label: "Data resources" }
-  - { key: web,      label: "Web apps & servers" }
+  - { key: web,      label: "Web tools & servers" }
   - { key: software, label: "Software packages" }
   - { key: workflow, label: "Workflows & pipelines" }
   - { key: compute,  label: "Compute & infrastructure" }
