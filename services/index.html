@@ -2,7 +2,7 @@
 layout: default
 title: Services - ELIXIR Ireland
 description: Find bioinformatics databases, software, workflows, compute and standards from ELIXIR Ireland member institutes, including services in the ELIXIR Europe catalogue.
-css_file: /assets/css/services.css?v=3
+css_file: /assets/css/services.css?v=4
 ---
 {%- assign cat = site.data.services -%}
 {%- assign all = cat.services -%}
@@ -16,12 +16,15 @@ css_file: /assets/css/services.css?v=3
   </div>
 </section>
 
-<section class="content-section svc-section" id="svc-explorer">
+<div class="svc-section" id="svc-explorer">
+
+<!-- Band 1: recommended ELIXIR Europe resources (run by ELIXIR Europe, not ELIXIR Ireland) -->
+<section class="svc-band svc-band--rec">
   <div class="container">
 
     <!-- Recommended ELIXIR Europe resources (run by ELIXIR Europe, not ELIXIR Ireland) -->
     <div class="svc-rec">
-      <h2 class="svc-label">Recommended ELIXIR resources</h2>
+      <h2 class="svc-h2">Recommended ELIXIR Europe resources</h2>
       <ul class="svc-rec__list">
         {%- for r in cat.recommended -%}
         <li>
@@ -34,9 +37,14 @@ css_file: /assets/css/services.css?v=3
       </ul>
     </div>
 
-    <!-- Irish services in the ELIXIR Europe catalogue -->
+  </div>
+</section>
+
+<!-- Band 2: Irish services in the ELIXIR Europe catalogue -->
+<section class="svc-band svc-band--eu">
+  <div class="container">
     <div class="svc-featured">
-      <h2 class="svc-label"><span class="svc-star" aria-hidden="true">★</span> Irish services in the ELIXIR Europe catalogue</h2>
+      <h2 class="svc-h2"><span class="svc-star" aria-hidden="true">★</span> Irish services in the ELIXIR Europe catalogue</h2>
       <ul class="svc-featured__tiles">
         {%- for s in europe_list -%}
         <li>
@@ -52,6 +60,14 @@ css_file: /assets/css/services.css?v=3
         {%- endfor -%}
       </ul>
     </div>
+
+  </div>
+</section>
+
+<!-- Band 3: browse all Irish services -->
+<section class="svc-band svc-band--browse">
+  <div class="container">
+    <h2 class="svc-h2">Browse all services</h2>
 
     <!-- Finder (revealed by services.js) -->
     <div class="svc-toolbar" id="svc-toolbar" hidden>
@@ -160,3 +176,5 @@ css_file: /assets/css/services.css?v=3
 
   </div>
 </section>
+
+</div>

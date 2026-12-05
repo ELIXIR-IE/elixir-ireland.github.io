@@ -35,6 +35,7 @@
 
 # Key ELIXIR Europe resources we recommend (run by ELIXIR Europe, not ELIXIR Ireland)
 recommended:
+  - { name: "bio.tools",   url: "https://bio.tools/",                logo: biotools.svg,    tagline: "Tools registry" }
   - { name: "TeSS",        url: "https://tess.elixir-europe.org/",   logo: tess.svg,        tagline: "Training" }
   - { name: "RDMkit",      url: "https://rdmkit.elixir-europe.org/", logo: rdmkit.svg,      tagline: "Data management" }
   - { name: "RSQkit",      url: "https://everse.software/RSQKit/",   logo: rsqkit.png,      tagline: "Research software" }
