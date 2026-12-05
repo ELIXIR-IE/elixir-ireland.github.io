@@ -16,7 +16,7 @@
 #               contribution = an international resource Irish partners contribute to
 #   europe      true if listed in the ELIXIR Europe services catalogue for Ireland
 #   logo        optional, path under /assets/images/services/ - use the service's own
-#               logo only. No logo? Leave it out: the first institute's logo is shown.
+#               logo only. No logo? Leave it out: a lettered tile is drawn instead.
 #   short       optional shorter name for the ELIXIR Europe logo tile
 #   mono        optional 2-3 letters for that tile (default: first two letters)
 #   status      optional: "coming-soon"
@@ -51,7 +51,7 @@ institutes:
   hub:     { short: "ELIXIR Hub",          name: "ELIXIR Hub (pan-European)",           url: "https://elixir-europe.org/" }
 
 types:
-  - { key: database, label: "Databases & portals" }
+  - { key: database, label: "Data resources" }
   - { key: web,      label: "Web apps & servers" }
   - { key: software, label: "Software packages" }
   - { key: workflow, label: "Workflows & pipelines" }

@@ -2,7 +2,7 @@
 layout: default
 title: Services - ELIXIR Ireland
 description: Find bioinformatics databases, software, workflows, compute and standards from ELIXIR Ireland member institutes, including services in the ELIXIR Europe catalogue.
-css_file: /assets/css/services.css?v=5
+css_file: /assets/css/services.css?v=6
 ---
 {%- assign cat = site.data.services -%}
 {%- assign all = cat.services -%}
@@ -49,11 +49,8 @@ css_file: /assets/css/services.css?v=5
         {%- for s in europe_list -%}
         <li>
           <a class="svc-tile" href="#svc-{{ s.id }}" data-jump="{{ s.id }}">
-            {%- assign k0 = s.institutes | first -%}{%- assign ilogo = cat.institutes[k0].logo -%}
             {%- if s.logo -%}
             <span class="svc-tile__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></span>
-            {%- elsif ilogo -%}
-            <span class="svc-tile__logo svc-instlogo" title="{{ cat.institutes[k0].name }}"><img src="/assets/images/services/{{ ilogo }}" alt="" loading="lazy" /></span>
             {%- else -%}
             <span class="svc-tile__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</span>
             {%- endif -%}
@@ -136,11 +133,8 @@ css_file: /assets/css/services.css?v=5
             data-inst="{{ s.institutes | join: ' ' }}"
             data-listing="{% if s.europe %}europe{% else %}ireland{% endif %}"
             data-search="{{ s.name | append: ' ' | append: s.description | append: ' ' | append: s.platform | append: ' ' | append: tlabel.label | append: ' ' | append: a.label | append: ' ' | append: inst_text | downcase | escape }}">
-            {%- assign k0 = s.institutes | first -%}{%- assign ilogo = cat.institutes[k0].logo -%}
             {%- if s.logo -%}
             <div class="svc-card__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></div>
-            {%- elsif ilogo -%}
-            <div class="svc-card__logo svc-instlogo" title="{{ cat.institutes[k0].name }}"><img src="/assets/images/services/{{ ilogo }}" alt="{{ cat.institutes[k0].short }}" loading="lazy" /></div>
             {%- else -%}
             <div class="svc-card__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</div>
             {%- endif -%}
@@ -151,7 +145,7 @@ css_file: /assets/css/services.css?v=5
               </h3>
               <p class="svc-card__desc">{{ s.description }}</p>
               <div class="svc-card__foot">
-                {%- for k in s.institutes -%}<span class="svc-inst" title="{% if s.role == 'contribution' %}Irish contribution: {% endif %}{{ cat.institutes[k].name }}">{{ cat.institutes[k].short }}</span>{%- endfor -%}
+                {%- for k in s.institutes -%}{%- assign I = cat.institutes[k] -%}{%- if I.logo -%}<span class="svc-inst svc-inst--logo" title="{% if s.role == 'contribution' %}Irish contribution: {% endif %}{{ I.name }}"><img src="/assets/images/services/{{ I.logo }}" alt="{{ I.short }}" loading="lazy" /></span>{%- else -%}<span class="svc-inst" title="{% if s.role == 'contribution' %}Irish contribution: {% endif %}{{ I.name }}">{{ I.short }}</span>{%- endif -%}{%- endfor -%}
                 {%- assign L = s.links -%}
                 {%- if L -%}
                 {%- if L.biotools %}<a class="svc-reg" href="https://bio.tools/{{ L.biotools }}" target="_blank" rel="noopener">bio.tools</a>{% endif -%}
