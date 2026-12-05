@@ -1,0 +1,11 @@
+🌍 𝗙𝗘-𝗘𝗢𝗦𝗖.𝗜𝗘 has delivered a Project Charter to support Ireland's path to becoming a candidate 𝗘𝗢𝗦𝗖 𝗡𝗼𝗱𝗲.
+
+Funded by EOSC Gravity, the project was coordinated by Asiera with ICHEC and the University of Limerick.
+
+🧬 𝗘𝗟𝗜𝗫𝗜𝗥 𝗜𝗿𝗲𝗹𝗮𝗻𝗱 led the charter use cases: genomic surveillance, social sciences, critical seaport infrastructure and federated infrastructure.
+
+Gavin Farrell (ELIXIR Ireland, UL), who wrote the story for the EOSC Association, leads the work on connecting Irish service providers to the prospective Irish Node and on to the EOSC Federation.
+
+🔗 https://elixir-ireland.ie/news/fe-eosc-ie-eosc-federation/
+
+#ELIXIRIreland #EOSC #OpenScience #ResearchInfrastructure #FAIRdata
