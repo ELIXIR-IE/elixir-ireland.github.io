@@ -11,6 +11,7 @@
 [data-area="human"]      { --area: #2f7d4f; --area-soft: #e5f2ea; }
 [data-area="proteins"]   { --area: #b26a12; --area-soft: #f8eedf; }
 [data-area="phylo"]      { --area: #0a5f8f; --area-soft: #e2eef6; }
+[data-area="compute"]    { --area: #4b5d6b; --area-soft: #e9eef2; }
 [data-area="infra"]      { --area: #023452; --area-soft: #e6ebf0; }
 
 /* No single-word last lines anywhere on this page */

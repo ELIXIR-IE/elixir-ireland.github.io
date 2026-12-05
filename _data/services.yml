@@ -78,9 +78,12 @@ areas:
   - key: phylo
     label: "Alignment & phylogenetics"
     blurb: "Multiple sequence alignment and model-based phylogenetics."
+  - key: compute
+    label: "Compute access"
+    blurb: "National high-performance computing for Irish researchers."
   - key: infra
-    label: "Compute, platforms & standards"
-    blurb: "National HPC, open-source platforms, community standards and training."
+    label: "Platforms & standards"
+    blurb: "Open-source platforms, workflow tooling and community standards."
 
 services:
 
@@ -419,7 +422,6 @@ services:
     platform: "GA4GH Beacon v2 · simulated data for now"
     institutes: [ul]
     role: operated
-    europe: true
     mono: "Be"
     links: { fairsharing: FAIRsharing.6fba91, tess: "Beacon", extra_label: "Beacon docs", extra_url: "https://docs.genomebeacons.org/" }
 
@@ -601,12 +603,12 @@ services:
     institutes: [galway] # CHECK
     role: operated
 
-  # ── Compute, platforms, standards & training ────────────────────────────
+  # ── Compute access ──────────────────────────────────────────────────────
   - id: ichec
     name: "ICHEC"
     url: "https://www.ichec.ie/"
     description: "Ireland's national HPC centre."
-    area: infra
+    area: compute
     type: compute
     platform: "National HPC"
     institutes: [ichec]
@@ -614,6 +616,7 @@ services:
     logo: ichec.jpg
     links: { tess: "ICHEC" }
 
+  # ── Platforms & standards ───────────────────────────────────────────────
   - id: snakemake-aws-batch-flex
     name: "Snakemake AWS Batch Flex"
     url: "https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/aws-batch-flex.html"
