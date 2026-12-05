@@ -7,7 +7,7 @@
 #   id          unique, lowercase, hyphenated (used as the #anchor: /services/#svc-<id>)
 #   name        display name
 #   url         primary link (the "Open" button)
-#   description one or two plain sentences, no HTML
+#   description ONE short line (max ~8 words), no HTML
 #   area        key from `areas` below (the section it is grouped under)
 #   type        key from `types` below (the "service type" filter)
 #   platform    short free text, e.g. "R · Bioconductor", "Nextflow · nf-core"
@@ -33,6 +33,14 @@
 # that should be confirmed with the developers before publishing.
 # ----------------------------------------------------------------------------
 
+# Key ELIXIR Europe resources we recommend (run by ELIXIR Europe, not ELIXIR Ireland)
+recommended:
+  - { name: "TeSS",        url: "https://tess.elixir-europe.org/",   logo: tess.svg,        tagline: "Training" }
+  - { name: "RDMkit",      url: "https://rdmkit.elixir-europe.org/", logo: rdmkit.svg,      tagline: "Data management" }
+  - { name: "RSQkit",      url: "https://everse.software/RSQKit/",   logo: rsqkit.png,      tagline: "Research software" }
+  - { name: "FAIRsharing", url: "https://fairsharing.org/",          logo: fairsharing.svg, tagline: "Standards & databases" }
+  - { name: "WorkflowHub", url: "https://workflowhub.eu/",           logo: workflowhub.svg, tagline: "Share workflows" }
+
 institutes:
   ul:      { short: "UL",                  name: "University of Limerick",              url: "https://www.ul.ie/" }
   ucd:     { short: "UCD",                 name: "University College Dublin",           url: "https://www.ucd.ie/" }
@@ -53,25 +61,25 @@ types:
 
 areas:
   - key: rna
-    label: "RNA biology & translation"
+    label: "RNA & translation"
     blurb: "Ribosome profiling, RNA editing and circular RNA: the RiboSeq.org family of resources and related tools from Cork and Galway."
   - key: cancer
-    label: "Cancer genomics & CRISPR screens"
+    label: "Cancer & CRISPR"
     blurb: "Genetic dependencies, synthetic lethality and CRISPR screen analysis."
   - key: singlecell
-    label: "Single-cell & multi-omics analysis"
+    label: "Single-cell & multi-omics"
     blurb: "Packages and workflows for single-cell data, deconvolution and integrative multi-omics."
   - key: human
-    label: "Human genetics & genomic data"
+    label: "Human genetics"
     blurb: "Federated access to human genomic data, genotyping, recombination and immune repertoires."
   - key: proteins
     label: "Proteins & peptides"
     blurb: "Peptide bioactivity prediction and protein motif analysis."
   - key: phylo
-    label: "Sequence alignment & phylogenetics"
+    label: "Alignment & phylogenetics"
     blurb: "Multiple sequence alignment and model-based phylogenetics."
   - key: infra
-    label: "Compute, platforms, standards & training"
+    label: "Compute, platforms & standards"
     blurb: "National HPC, open-source platforms, community standards and training."
 
 services:
@@ -80,7 +88,7 @@ services:
   - id: riboseq-org
     name: "RiboSeq.org"
     url: "https://riboseq.org/"
-    description: "A web portal for ribosome profiling (Ribo-Seq) data analysis, bringing together the Ribo-Seq Data Portal, GWIPS-viz, Trips-Viz and RiboGalaxy, with tutorials and a community forum."
+    description: "Portal for ribosome profiling (Ribo-Seq) analysis."
     area: rna
     type: database
     platform: "Web portal"
@@ -93,7 +101,7 @@ services:
   - id: riboseq-data-portal
     name: "RiboSeq Data Portal"
     url: "https://rdp.ucc.ie/"
-    description: "A metadata repository of publicly available ribosome profiling datasets, supporting data-driven discovery in translation regulation."
+    description: "Metadata for public Ribo-Seq datasets."
     area: rna
     type: database
     platform: "Web portal"
@@ -104,7 +112,7 @@ services:
   - id: gwips-viz
     name: "GWIPS-viz"
     url: "https://gwips.ucc.ie/"
-    description: "A genome browser for visualising public ribosome profiling data aligned to genomes."
+    description: "Genome browser for ribosome profiling data."
     area: rna
     type: database
     platform: "Genome browser"
@@ -116,7 +124,7 @@ services:
   - id: trips-viz
     name: "Trips-Viz"
     url: "https://trips.ucc.ie/"
-    description: "An environment for analysing and visualising public and user-generated ribosome profiling data mapped to transcriptomes."
+    description: "Visualise Ribo-Seq data on transcriptomes."
     area: rna
     type: web
     platform: "Web application"
@@ -127,7 +135,7 @@ services:
   - id: ribogalaxy
     name: "RiboGalaxy"
     url: "https://ribogalaxy.genomicsdatascience.ie/"
-    description: "A Galaxy instance tailored for ribosome profiling data analysis: run Ribo-Seq tools in the browser without installing anything."
+    description: "Galaxy for ribosome profiling analysis."
     area: rna
     type: web
     platform: "Galaxy"
@@ -139,7 +147,7 @@ services:
   - id: darned
     name: "DARNED"
     url: "https://darned.ucc.ie/"
-    description: "A database of RNA editing sites in the human genome."
+    description: "Database of human RNA editing sites."
     area: rna
     type: database
     platform: "Database"
@@ -149,7 +157,7 @@ services:
   - id: terapadog
     name: "terapadog"
     url: "https://bioconductor.org/packages/release/bioc/html/terapadog.html"
-    description: "Translational efficiency regulation analysis: runs PADOG gene-set analysis on genes flagged by DeltaTE. Also available inside ReactomeGSA."
+    description: "Gene-set analysis of translational efficiency."
     area: rna
     type: software
     platform: "R · Bioconductor"
@@ -162,7 +170,7 @@ services:
   - id: nf-core-circrna
     name: "nf-core/circrna"
     url: "https://nf-co.re/circrna/dev/"
-    description: "Community nf-core pipeline for circular RNA quantification, miRNA target prediction and differential expression analysis from total RNA-seq data."
+    description: "circRNA quantification and differential expression."
     area: rna
     type: workflow
     platform: "Nextflow · nf-core"
@@ -175,7 +183,7 @@ services:
   - id: pycircdb
     name: "pycircdb"
     url: "https://pypi.org/project/pycircdb/"
-    description: "Command-line tool that annotates circular RNA coordinates against public circRNA databases and returns annotation tables, sequences, and miRNA and RNA-binding-protein interactions."
+    description: "Annotate circRNAs against public databases."
     area: rna
     type: software
     platform: "Python · PyPI"
@@ -189,7 +197,7 @@ services:
   - id: cancergd
     name: "CancerGD"
     url: "https://www.cancergd.org/"
-    description: "A resource for analysing and interpreting genetic dependencies in cancer, linking CRISPR and RNAi loss-of-function screens to driver-gene mutations."
+    description: "Genetic dependencies in cancer."
     area: cancer
     type: database
     platform: "Database"
@@ -201,7 +209,7 @@ services:
   - id: paralogmap
     name: "ParalogMap"
     url: "https://cancergenetics.github.io/paralogmap/"
-    description: "Paralog Interaction Browser: explore predicted synthetic-lethal dependencies between paralog pairs across cancer cell lines, with disease-specific comparisons."
+    description: "Browse paralog synthetic lethality in cancer."
     area: cancer
     type: web
     platform: "Web application"
@@ -214,7 +222,7 @@ services:
   - id: nf-core-crisprseq
     name: "nf-core/crisprseq"
     url: "https://nf-co.re/crisprseq"
-    description: "Community nf-core pipeline for CRISPR data: quality control of gene-editing experiments and gene discovery from pooled knockout and activation screens. UCD researchers are contributors."
+    description: "CRISPR editing QC and screen analysis."
     area: cancer
     type: workflow
     platform: "Nextflow · nf-core"
@@ -227,7 +235,7 @@ services:
   - id: guiderefine
     name: "GuideRefine"
     url: "https://github.com/stefanusbernard/GuideRefine"
-    description: "Removes multi-targeting and off-target sgRNAs from CRISPR knockout libraries before MAGeCK analysis."
+    description: "Filter off-target sgRNAs before MAGeCK."
     area: cancer
     type: software
     platform: "R"
@@ -238,7 +246,7 @@ services:
   - id: context-specific-paralog-sl
     name: "context_specific_paralog_SL"
     url: "https://github.com/cancergenetics/context_specific_paralog_SL"
-    description: "Code and notebooks for predicting cell-line-specific synthetic lethality between paralog pairs in cancer with a context-specific random forest."
+    description: "Predict context-specific paralog synthetic lethality."
     area: cancer
     type: software
     platform: "Python · Jupyter"
@@ -250,7 +258,7 @@ services:
   - id: benchmarking-gi-scores
     name: "Benchmarking-GI-Scores"
     url: "https://github.com/cancergenetics/Benchmarking-GI-Scores"
-    description: "Benchmark of genetic-interaction scoring methods (such as zdLFC, GEMINI and Orthrus) for finding synthetic lethality in combinatorial CRISPR screens."
+    description: "Benchmark of genetic-interaction scoring methods."
     area: cancer
     type: software
     platform: "Python · R"
@@ -262,7 +270,7 @@ services:
   - id: brca-core
     name: "BRCA-Core"
     url: "https://github.com/orgs/cancergenetics/repositories"
-    description: "Identifies protein complexes that are co-regulated in tumour proteomic samples."
+    description: "Co-regulated protein complexes in tumours."
     area: cancer
     type: software
     platform: "Python"
@@ -273,7 +281,7 @@ services:
   - id: demuxsnp
     name: "demuxSNP"
     url: "https://bioconductor.org/packages/release/bioc/html/demuxSNP.html"
-    description: "Demultiplexes single-cell RNA-seq data using both cell hashing and SNP data."
+    description: "Demultiplex scRNA-seq with hashing and SNPs."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -285,7 +293,7 @@ services:
   - id: demuxsnp-benchmark
     name: "demuxSNP benchmarking workflow"
     url: "https://workflowhub.eu/workflows/1769"
-    description: "Portable workflow for benchmarking genotype-free demultiplexing (souporcell, Vireo) on simulated multiplexed single-cell data, adapted from the demuxSNP benchmark."
+    description: "Benchmark single-cell demultiplexing tools."
     area: singlecell
     type: workflow
     platform: "Nextflow · Apptainer"
@@ -298,7 +306,7 @@ services:
   - id: corral
     name: "corral"
     url: "https://bioconductor.org/packages/release/bioc/html/corral.html"
-    description: "Correspondence analysis for single-cell data: fast dimensionality reduction and data integration."
+    description: "Correspondence analysis for single-cell data."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -309,7 +317,7 @@ services:
   - id: singlecellmultimodal
     name: "SingleCellMultiModal"
     url: "https://bioconductor.org/packages/release/data/experiment/html/SingleCellMultiModal.html"
-    description: "Multimodal single-cell datasets packaged for benchmarking and method development."
+    description: "Multimodal single-cell benchmark datasets."
     area: singlecell
     type: database
     platform: "R · Bioconductor data"
@@ -320,7 +328,7 @@ services:
   - id: ccplotr
     name: "CCPlotR"
     url: "https://bioconductor.org/packages/release/bioc/html/CCPlotR.html"
-    description: "Visualises predicted cell–cell interactions from tools such as LIANA, CellPhoneDB and NATMI as heatmaps, dot plots, circos and network plots."
+    description: "Plot cell–cell interaction predictions."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -333,7 +341,7 @@ services:
   - id: mogsa
     name: "mogsa"
     url: "https://bioconductor.org/packages/release/bioc/html/mogsa.html"
-    description: "Multi-omics gene set analysis: integrates several omics data types to score gene sets per sample."
+    description: "Multi-omics gene set analysis."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -344,7 +352,7 @@ services:
   - id: made4
     name: "made4"
     url: "https://bioconductor.org/packages/release/bioc/html/made4.html"
-    description: "Multivariate analysis of gene expression data, including correspondence analysis and co-inertia analysis of paired datasets."
+    description: "Multivariate analysis of expression data."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -355,7 +363,7 @@ services:
   - id: ibbig
     name: "iBBiG"
     url: "https://bioconductor.org/packages/release/bioc/html/iBBiG.html"
-    description: "Iterative binary bi-clustering that finds groups of phenotypes across studies associated with similar gene sets."
+    description: "Bi-clustering of phenotypes and gene sets."
     area: singlecell
     type: software
     platform: "R · Bioconductor"
@@ -366,7 +374,7 @@ services:
   - id: cellmix
     name: "CellMix"
     url: "http://web.cbio.uct.ac.za/~renaud/CRAN/web/CellMix/"
-    description: "Brings most state-of-the-art deconvolution methods into one extensible framework to explore and disentangle gene expression data from heterogeneous samples."
+    description: "Gene expression deconvolution methods."
     area: singlecell
     type: software
     platform: "R"
@@ -379,7 +387,7 @@ services:
   - id: nmf
     name: "NMF"
     url: "https://CRAN.R-project.org/package=NMF"
-    description: "A framework for non-negative matrix factorisation, widely used for clustering and deconvolution of omics data."
+    description: "Non-negative matrix factorisation."
     area: singlecell
     type: software
     platform: "R · CRAN"
@@ -389,7 +397,7 @@ services:
   - id: mrema
     name: "MREMA"
     url: "https://github.com/osedo/GSA-MREMA/"
-    description: "Gene set analysis with a mixture of random-effects meta-analysis."
+    description: "Gene set meta-analysis."
     area: singlecell
     type: software
     platform: "R"
@@ -400,7 +408,7 @@ services:
   - id: gdi-beacon
     name: "GDI & Beacon"
     url: "https://gdi.onemilliongenomes.eu/"
-    description: "The European Genomic Data Infrastructure gives federated, secure access to genomic and linked clinical data across Europe. Beacon v2 (GA4GH) lets researchers discover whether a dataset holds a variant of interest. Irish partners include UL and RCSI."
+    description: "Federated European genomic data access."
     area: human
     type: compute
     platform: "Federated data infrastructure"
@@ -414,7 +422,7 @@ services:
   - id: nf-hlamajority
     name: "nf-hlamajority"
     url: "https://github.com/kevinpryan/nf-hlamajority"
-    description: "HLA class I genotyping from exome or genome sequencing. Runs OptiType, Polysolver, Kourami and HLA*LA, then combines their calls by majority or weighted vote."
+    description: "Consensus HLA class I genotyping."
     area: human
     type: workflow
     platform: "Nextflow"
@@ -426,7 +434,7 @@ services:
   - id: inferrecom
     name: "inferRecom"
     url: "https://bioconductor.org/packages/inferRecom"
-    description: "Detects homologous recombination events from nuclear-family genotypes in PLINK binary format."
+    description: "Detect recombination from family genotypes."
     area: human
     type: software
     platform: "R · Bioconductor"
@@ -439,7 +447,7 @@ services:
   - id: pgs-lmm
     name: "PGS-LMM"
     url: "https://github.com/declan93/PGS-LMM/"
-    description: "Calculates a leave-one-chromosome-out polygenic score and includes it as a fixed effect in a linear mixed model run with fastGWA."
+    description: "Polygenic scores in mixed-model GWAS."
     area: human
     type: software
     platform: "Scripts"
@@ -450,7 +458,7 @@ services:
   - id: lymanalyzer
     name: "LymAnalyzer"
     url: "https://sourceforge.net/projects/lymanalyzer/"
-    description: "Profiles short-read sequences from T cell receptors and immunoglobulins for adaptive immune repertoire studies."
+    description: "Profile T-cell and B-cell receptor repertoires."
     area: human
     type: software
     platform: "Java"
@@ -464,7 +472,7 @@ services:
   - id: peptide-ucd
     name: "Peptide UCD"
     url: "https://peptide.ucd.ie/"
-    description: "The Shields Lab web server for peptide bioinformatics: AutoPeptideML, PeptideRanker, CPPpred, POET, PeptidomeR and more."
+    description: "Peptide bioinformatics web server."
     area: proteins
     type: web
     platform: "Web server"
@@ -477,7 +485,7 @@ services:
   - id: autopeptideml
     name: "AutoPeptideML"
     url: "https://peptide.ucd.ie/autopeptideML"
-    description: "Automates building machine-learning predictors of peptide bioactivity, with robust evaluation and reproducibility built in."
+    description: "AutoML for peptide bioactivity prediction."
     area: proteins
     type: web
     platform: "Web server · Python"
@@ -488,7 +496,7 @@ services:
   - id: slims
     name: "SLiMs"
     url: "http://bioware.ucd.ie"
-    description: "Predicts function and secondary structure for proteins, protein motifs and peptides."
+    description: "Protein motif and peptide prediction."
     area: proteins
     type: web
     platform: "Web server"
@@ -499,7 +507,7 @@ services:
   - id: clustal-omega
     name: "Clustal Omega"
     url: "http://www.clustal.org/omega/"
-    description: "Fast, scalable multiple sequence alignment, available as software and an online server, developed with groups in Germany, the UK and France."
+    description: "Multiple sequence alignment."
     area: phylo
     type: software
     platform: "C · web server"
@@ -512,7 +520,7 @@ services:
   - id: modelfinder
     name: "ModelFinder"
     url: "http://www.iqtree.org"
-    description: "Fast model selection for phylogenetic analysis of nucleotide and amino-acid sequences, built into IQ-TREE."
+    description: "Phylogenetic model selection (in IQ-TREE)."
     area: phylo
     type: software
     platform: "C++ · IQ-TREE"
@@ -523,7 +531,7 @@ services:
   - id: alistat
     name: "AliStat"
     url: "https://github.com/thomaskf/AliStat"
-    description: "Quantifies the completeness of multiple sequence alignments used in phylogenetic and phylogenomic research."
+    description: "Alignment completeness statistics."
     area: phylo
     type: software
     platform: "C++"
@@ -533,7 +541,7 @@ services:
   - id: alijack
     name: "AliJack"
     url: "https://github.com/thomaskf/AliJack"
-    description: "Randomly samples subsets of sequences from a multiple sequence alignment using the jackknife procedure."
+    description: "Jackknife sampling of alignments."
     area: phylo
     type: software
     platform: "C++"
@@ -543,7 +551,7 @@ services:
   - id: checkjack
     name: "CheckJack"
     url: "https://github.com/thomaskf/CheckJack"
-    description: "Computes jackknife scores from trees inferred from AliJack alignments."
+    description: "Jackknife scores for AliJack trees."
     area: phylo
     type: software
     platform: "C++"
@@ -554,7 +562,7 @@ services:
   - id: hal-has
     name: "HAL-HAS"
     url: "https://github.com/thomaskf/Hal-Has2"
-    description: "Finds optimal models of sequence evolution using mixture models that allow rate heterogeneity across sites and lineages."
+    description: "Mixture models of sequence evolution."
     area: phylo
     type: software
     platform: "C++"
@@ -565,7 +573,7 @@ services:
   - id: hetero2
     name: "Hetero2"
     url: "https://github.com/thomaskf/Hetero"
-    description: "Simulates nucleotide sequence evolution on phylogenetic trees under heterogeneous Markovian conditions."
+    description: "Simulate heterogeneous sequence evolution."
     area: phylo
     type: software
     platform: "C++"
@@ -575,7 +583,7 @@ services:
   - id: homo
     name: "Homo"
     url: "https://github.com/lsjermiin/Homo.v2.1"
-    description: "Tests for compositional heterogeneity across aligned nucleotide, codon or amino-acid sequences."
+    description: "Test compositional heterogeneity."
     area: phylo
     type: software
     platform: "C++"
@@ -585,7 +593,7 @@ services:
   - id: saturation
     name: "SatuRation"
     url: "https://github.com/lsjermiin/SatuRation.v1.0"
-    description: "Estimates the degree of saturation between two aligned sequences of nucleotides, codons or amino acids."
+    description: "Estimate substitution saturation."
     area: phylo
     type: software
     platform: "C++"
@@ -596,7 +604,7 @@ services:
   - id: ichec
     name: "ICHEC"
     url: "https://www.ichec.ie/"
-    description: "Ireland's national high-performance computing centre: HPC systems, expert support and training for large-scale bioinformatics, genomics and modelling."
+    description: "Ireland's national HPC centre."
     area: infra
     type: compute
     platform: "National HPC"
@@ -608,7 +616,7 @@ services:
   - id: snakemake-aws-batch-flex
     name: "Snakemake AWS Batch Flex"
     url: "https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/aws-batch-flex.html"
-    description: "Snakemake executor plugin that runs workflows on AWS Batch with off-the-shelf container images and S3 storage."
+    description: "Run Snakemake on AWS Batch."
     area: infra
     type: compute
     platform: "Snakemake plugin · Python"
@@ -621,7 +629,7 @@ services:
   - id: bioconductor
     name: "Bioconductor"
     url: "https://bioconductor.org/"
-    description: "Open-source software for precise and repeatable analysis of biological data, built by an inclusive community of developers and data scientists. Irish researchers develop and maintain many Bioconductor packages."
+    description: "Open-source R software for biological data."
     area: infra
     type: software
     platform: "R"
@@ -635,7 +643,7 @@ services:
     name: "DOME recommendations & Registry"
     short: "DOME"
     url: "https://dome-ml.org/"
-    description: "Community standard for reporting supervised machine learning in biology: Data, Optimisation, Model, Evaluation. The DOME Registry annotates published papers against it. ELIXIR Ireland endorses DOME, and Irish researchers co-author and support it."
+    description: "Reporting standard for machine learning in biology."
     area: infra
     type: standard
     platform: "Reporting standard · registry"
@@ -645,26 +653,3 @@ services:
     new: true
     logo: dome.svg
     links: { biotools: dome_registry, fairsharing: FAIRsharing.cf62c2, tess: "DOME", extra_label: "DOME Registry", extra_url: "https://registry.dome-ml.org/" }
-
-  - id: tess
-    name: "TeSS training portal"
-    url: "https://tess.elixir-europe.org/"
-    description: "ELIXIR's Training eSupport System: find bioinformatics courses, events and materials from across Europe. A dedicated ELIXIR Ireland collection is in preparation."
-    area: infra
-    type: training
-    platform: "Web portal"
-    institutes: [hub]
-    role: contribution
-    mono: "Te"
-
-  - id: interoperability
-    name: "Interoperability services"
-    url: "/participate/"
-    description: "Standards, protocols and APIs for exchanging and integrating data across Irish and European bioinformatics platforms. Get in touch if you would like to be involved."
-    area: infra
-    type: standard
-    platform: "In development"
-    institutes: []
-    role: operated
-    status: coming-soon
-    mono: "IO"

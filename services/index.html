@@ -1,44 +1,42 @@
 ---
 layout: default
 title: Services - ELIXIR Ireland
-description: Find bioinformatics databases, software, workflows, compute and standards developed and operated by ELIXIR Ireland member institutes, including services listed in the ELIXIR Europe catalogue.
-css_file: /assets/css/services.css?v=1
+description: Find bioinformatics databases, software, workflows, compute and standards from ELIXIR Ireland member institutes, including services in the ELIXIR Europe catalogue.
+css_file: /assets/css/services.css?v=3
 ---
 {%- assign cat = site.data.services -%}
 {%- assign all = cat.services -%}
 {%- assign europe_list = all | where: "europe", true -%}
-{%- assign new_list = all | where: "new", true -%}
-{%- capture arrow -%}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>{%- endcapture -%}
+{%- capture arrow -%}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>{%- endcapture -%}
 
-<!-- Hero -->
 <section class="page-hero svc-hero">
   <div class="page-hero-content">
     <h1>Services &amp; Resources</h1>
-    <p class="lead">
-      Databases, software, workflows, compute and standards from ELIXIR Ireland's member institutes, for life-science researchers in Ireland and beyond.
-    </p>
-    <ul class="svc-hero__stats" aria-label="Catalogue at a glance">
-      <li><strong>{{ all.size }}</strong> services</li>
-      <li><strong>{{ europe_list.size }}</strong> in the ELIXIR Europe catalogue</li>
-      <li><strong>{{ new_list.size }}</strong> new this year</li>
-    </ul>
+    <p class="lead">Tools, data and compute from Irish ELIXIR institutes.</p>
   </div>
 </section>
 
 <section class="content-section svc-section" id="svc-explorer">
   <div class="container">
 
-    <!-- Featured: ELIXIR Europe catalogue -->
-    <div class="svc-featured" aria-labelledby="svc-featured-title">
-      <div class="svc-featured__intro">
-        <span class="svc-badge svc-badge--europe">ELIXIR Europe</span>
-        <h2 id="svc-featured-title">Irish services in the ELIXIR Europe catalogue</h2>
-        <p>
-          These resources are listed in ELIXIR's pan-European service catalogue for Ireland.
-          Everything else on this page is an <span class="svc-badge svc-badge--ireland">ELIXIR Ireland</span> service, listed nationally.
-        </p>
-        <a class="svc-featured__out" href="https://elixir-europe.org/services" target="_blank" rel="noopener">Browse all ELIXIR Europe services {{ arrow }}</a>
-      </div>
+    <!-- Recommended ELIXIR Europe resources (run by ELIXIR Europe, not ELIXIR Ireland) -->
+    <div class="svc-rec">
+      <h2 class="svc-label">Recommended ELIXIR resources</h2>
+      <ul class="svc-rec__list">
+        {%- for r in cat.recommended -%}
+        <li>
+          <a class="svc-rec__item" data-logo="{{ r.name | downcase }}" href="{{ r.url }}" target="_blank" rel="noopener">
+            <img src="/assets/images/services/{{ r.logo }}" alt="{{ r.name }}" loading="lazy" />
+            <span>{{ r.tagline }}</span>
+          </a>
+        </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Irish services in the ELIXIR Europe catalogue -->
+    <div class="svc-featured">
+      <h2 class="svc-label"><span class="svc-star" aria-hidden="true">★</span> Irish services in the ELIXIR Europe catalogue</h2>
       <ul class="svc-featured__tiles">
         {%- for s in europe_list -%}
         <li>
@@ -55,143 +53,110 @@ css_file: /assets/css/services.css?v=1
       </ul>
     </div>
 
-    <!-- Finder toolbar (revealed by services.js; without JS every service is simply listed) -->
+    <!-- Finder (revealed by services.js) -->
     <div class="svc-toolbar" id="svc-toolbar" hidden>
       <div class="svc-toolbar__row">
         <label class="svc-search">
           <span class="svc-visually-hidden">Search services</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="svc-q" placeholder="Search by name, topic, platform or institute, e.g. single-cell, Nextflow, UCC" autocomplete="off" />
+          <input type="search" id="svc-q" placeholder="Search, e.g. single-cell, Nextflow, UCC" autocomplete="off" />
         </label>
-
-        <div class="svc-seg" role="group" aria-label="Show services listed by">
+        <div class="svc-seg" role="group" aria-label="Show">
           <button type="button" class="svc-seg__btn" data-listing="all" aria-pressed="true">All</button>
-          <button type="button" class="svc-seg__btn" data-listing="europe" aria-pressed="false">ELIXIR Europe</button>
+          <button type="button" class="svc-seg__btn" data-listing="europe" aria-pressed="false">★ ELIXIR Europe</button>
           <button type="button" class="svc-seg__btn" data-listing="ireland" aria-pressed="false">ELIXIR Ireland</button>
           <button type="button" class="svc-seg__btn" data-listing="new" aria-pressed="false">New</button>
         </div>
       </div>
-
-      <div class="svc-toolbar__row svc-toolbar__row--filters">
-        <div class="svc-chips" role="group" aria-label="Filter by service type">
+      <div class="svc-toolbar__row">
+        <div class="svc-chips" role="group" aria-label="Service type">
           {%- for t in cat.types -%}
           {%- assign n = all | where: "type", t.key | size -%}
-          <button type="button" class="svc-chip" data-type="{{ t.key }}" aria-pressed="false">{{ t.label }} <span class="svc-chip__n">{{ n }}</span></button>
+          {%- if n > 0 -%}
+          <button type="button" class="svc-chip" data-type="{{ t.key }}" aria-pressed="false">{{ t.label }}</button>
+          {%- endif -%}
           {%- endfor -%}
         </div>
         <label class="svc-select">
-          <span>Institute</span>
+          <span class="svc-visually-hidden">Institute</span>
           <select id="svc-inst">
             <option value="">All institutes</option>
             {%- for i in cat.institutes -%}
+            {%- assign n = 0 -%}
+            {%- for s in all -%}{%- if s.institutes contains i[0] -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+            {%- if n > 0 -%}
             <option value="{{ i[0] }}">{{ i[1].name }}</option>
+            {%- endif -%}
             {%- endfor -%}
           </select>
         </label>
       </div>
-
       <div class="svc-toolbar__status">
         <p id="svc-count" class="svc-count" aria-live="polite"></p>
-        <button type="button" id="svc-clear" class="svc-clear" hidden>Clear filters</button>
+        <button type="button" id="svc-clear" class="svc-clear" hidden>Clear</button>
       </div>
     </div>
 
-    <!-- Area jump links -->
-    <nav class="svc-areas" aria-label="Jump to a research area">
+    <!-- Catalogue: one collapsible section per research area, closed by default -->
+    <div class="svc-groups">
       {%- for a in cat.areas -%}
-      {%- assign n = all | where: "area", a.key | size -%}
-      <a href="#area-{{ a.key }}" class="svc-areas__link" data-area="{{ a.key }}"><span class="svc-dot" aria-hidden="true"></span>{{ a.label }} <span class="svc-areas__n">{{ n }}</span></a>
-      {%- endfor -%}
-    </nav>
-
-    <!-- Catalogue, grouped by research area -->
-    {%- for a in cat.areas -%}
-    {%- assign items = all | where: "area", a.key -%}
-    <section class="svc-group" id="area-{{ a.key }}" data-area="{{ a.key }}" aria-labelledby="area-{{ a.key }}-title">
-      <header class="svc-group__head">
-        <h3 id="area-{{ a.key }}-title"><span class="svc-dot" aria-hidden="true"></span>{{ a.label }}</h3>
-        <p>{{ a.blurb }}</p>
-      </header>
-      <div class="svc-grid">
-        {%- for s in items -%}
-        {%- assign tlabel = cat.types | where: "key", s.type | first -%}
-        {%- capture inst_text -%}{%- for k in s.institutes -%}{{ cat.institutes[k].short }} {{ cat.institutes[k].name }} {% endfor -%}{%- endcapture -%}
-        <article class="svc-card{% if s.status == 'coming-soon' %} svc-card--soon{% endif %}" id="svc-{{ s.id }}"
-          data-type="{{ s.type }}" data-area="{{ s.area }}"
-          data-inst="{{ s.institutes | join: ' ' }}"
-          data-listing="{% if s.europe %}europe{% else %}ireland{% endif %}"
-          data-new="{% if s.new %}1{% else %}0{% endif %}"
-          data-search="{{ s.name | append: ' ' | append: s.description | append: ' ' | append: s.platform | append: ' ' | append: tlabel.label | append: ' ' | append: a.label | append: ' ' | append: inst_text | downcase | escape }}">
-          <div class="svc-card__head">
+      {%- assign items = all | where: "area", a.key -%}
+      {%- if items.size > 0 -%}
+      <details class="svc-group" id="area-{{ a.key }}" data-area="{{ a.key }}">
+        <summary class="svc-group__head">
+          <span class="svc-dot" aria-hidden="true"></span>
+          <span class="svc-group__title">{{ a.label }}</span>
+          <span class="svc-group__n" data-total="{{ items.size }}">{{ items.size }}</span>
+          <span class="svc-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-grid">
+          {%- for s in items -%}
+          {%- assign tlabel = cat.types | where: "key", s.type | first -%}
+          {%- capture inst_text -%}{%- for k in s.institutes -%}{{ cat.institutes[k].short }} {{ cat.institutes[k].name }} {% endfor -%}{%- endcapture -%}
+          <article class="svc-card" id="svc-{{ s.id }}"
+            data-type="{{ s.type }}" data-area="{{ s.area }}"
+            data-inst="{{ s.institutes | join: ' ' }}"
+            data-listing="{% if s.europe %}europe{% else %}ireland{% endif %}"
+            data-new="{% if s.new %}1{% else %}0{% endif %}"
+            data-search="{{ s.name | append: ' ' | append: s.description | append: ' ' | append: s.platform | append: ' ' | append: tlabel.label | append: ' ' | append: a.label | append: ' ' | append: inst_text | downcase | escape }}">
             {%- if s.logo -%}
-            <div class="svc-card__logo"><img src="/assets/images/services/{{ s.logo }}" alt="{{ s.name }} logo" loading="lazy" /></div>
+            <div class="svc-card__logo"><img src="/assets/images/services/{{ s.logo }}" alt="" loading="lazy" /></div>
             {%- else -%}
             <div class="svc-card__logo svc-mono" data-area="{{ s.area }}" aria-hidden="true">{% if s.mono %}{{ s.mono }}{% else %}{{ s.name | slice: 0, 2 }}{% endif %}</div>
             {%- endif -%}
-            <div class="svc-card__titles">
-              <h4 class="svc-card__title">{{ s.name }}</h4>
-              <div class="svc-card__badges">
-                {%- if s.europe -%}
-                <span class="svc-badge svc-badge--europe" title="Listed in the ELIXIR Europe services catalogue">ELIXIR Europe</span>
-                {%- else -%}
-                <span class="svc-badge svc-badge--ireland" title="Listed as an ELIXIR Ireland national service">ELIXIR Ireland</span>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">
+                <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
+                {%- if s.europe %} <span class="svc-badge svc-badge--europe" title="In the ELIXIR Europe catalogue">★ ELIXIR Europe</span>{% endif -%}
+                {%- if s.new %} <span class="svc-badge svc-badge--new">New</span>{% endif -%}
+              </h3>
+              <p class="svc-card__desc">{{ s.description }}</p>
+              <div class="svc-card__foot">
+                {%- for k in s.institutes -%}<span class="svc-inst" title="{% if s.role == 'contribution' %}Irish contribution: {% endif %}{{ cat.institutes[k].name }}">{{ cat.institutes[k].short }}</span>{%- endfor -%}
+                {%- assign L = s.links -%}
+                {%- if L -%}
+                {%- if L.biotools %}<a class="svc-reg" href="https://bio.tools/{{ L.biotools }}" target="_blank" rel="noopener">bio.tools</a>{% endif -%}
+                {%- if L.fairsharing %}<a class="svc-reg" href="https://fairsharing.org/{{ L.fairsharing }}" target="_blank" rel="noopener">FAIRsharing</a>{% endif -%}
+                {%- if L.workflowhub %}<a class="svc-reg" href="https://workflowhub.eu/workflows/{{ L.workflowhub }}" target="_blank" rel="noopener">WorkflowHub</a>{% endif -%}
+                {%- if L.tess %}<a class="svc-reg" href="https://tess.elixir-europe.org/search?q={{ L.tess | url_encode }}" target="_blank" rel="noopener">TeSS</a>{% endif -%}
+                {%- if L.source %}<a class="svc-reg" href="{{ L.source }}" target="_blank" rel="noopener">Code</a>{% endif -%}
                 {%- endif -%}
-                {%- if s.new %}<span class="svc-badge svc-badge--new">New</span>{% endif -%}
-                {%- if s.status == 'coming-soon' %}<span class="svc-badge svc-badge--soon">Coming soon</span>{% endif -%}
               </div>
             </div>
-          </div>
-
-          <p class="svc-card__desc">{{ s.description }}</p>
-
-          <dl class="svc-card__meta">
-            <div><dt>Type</dt><dd>{{ tlabel.label }}</dd></div>
-            <div><dt>Platform</dt><dd>{{ s.platform }}</dd></div>
-            {%- if s.institutes.size > 0 -%}
-            <div class="svc-card__inst">
-              <dt>{% if s.role == 'contribution' %}Irish contribution{% else %}Operated by{% endif %}</dt>
-              <dd>{%- for k in s.institutes -%}{%- assign inst = cat.institutes[k] -%}<span class="svc-inst" title="{{ inst.name }}">{{ inst.short }}</span>{%- endfor -%}</dd>
-            </div>
-            {%- endif -%}
-          </dl>
-
-          <div class="svc-card__links">
-            <a class="svc-open" href="{{ s.url }}"{% if s.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{% if s.status == 'coming-soon' %}Get involved{% else %}Open{% endif %} {{ arrow }}<span class="svc-visually-hidden"> {{ s.name }}</span></a>
-            {%- assign L = s.links -%}
-            {%- if L -%}
-            <ul class="svc-regs" aria-label="{{ s.name }} in registries">
-              {%- if L.biotools %}<li><a class="svc-reg svc-reg--biotools" href="https://bio.tools/{{ L.biotools }}" target="_blank" rel="noopener" title="bio.tools registry entry">bio.tools</a></li>{% endif -%}
-              {%- if L.fairsharing %}<li><a class="svc-reg svc-reg--fairsharing" href="https://fairsharing.org/{{ L.fairsharing }}" target="_blank" rel="noopener" title="FAIRsharing record">FAIRsharing</a></li>{% endif -%}
-              {%- if L.workflowhub %}<li><a class="svc-reg svc-reg--workflowhub" href="https://workflowhub.eu/workflows/{{ L.workflowhub }}" target="_blank" rel="noopener" title="WorkflowHub entry">WorkflowHub</a></li>{% endif -%}
-              {%- if L.tess %}<li><a class="svc-reg svc-reg--tess" href="https://tess.elixir-europe.org/search?q={{ L.tess | url_encode }}" target="_blank" rel="noopener" title="Training on TeSS">TeSS training</a></li>{% endif -%}
-              {%- if L.source %}<li><a class="svc-reg svc-reg--source" href="{{ L.source }}" target="_blank" rel="noopener" title="Source code">Source</a></li>{% endif -%}
-              {%- if L.extra_url %}<li><a class="svc-reg" href="{{ L.extra_url }}" target="_blank" rel="noopener">{{ L.extra_label }}</a></li>{% endif -%}
-            </ul>
-            {%- endif -%}
-          </div>
-        </article>
-        {%- endfor -%}
-      </div>
-    </section>
-    {%- endfor -%}
-
-    <p class="svc-empty" id="svc-empty" hidden>
-      No services match those filters. <button type="button" class="svc-clear" data-clear>Clear filters</button>
-    </p>
-
-    <!-- Calls to action -->
-    <div class="svc-cta">
-      <a class="svc-cta__card svc-cta__card--europe" href="https://elixir-europe.org/services" target="_blank" rel="noopener">
-        <h3>Explore services across Europe</h3>
-        <p>ELIXIR's 23 member states run hundreds of databases, tools, compute and training services. All are open to Irish researchers.</p>
-        <span class="svc-cta__go">ELIXIR Europe services {{ arrow }}</span>
-      </a>
-      <a class="svc-cta__card" href="mailto:elixir@ul.ie?subject=Add%20a%20service%20to%20the%20ELIXIR%20Ireland%20catalogue">
-        <h3>Is your tool missing?</h3>
-        <p>If you develop a database, tool or workflow at an ELIXIR Ireland member institute, we will list it here and help register it in bio.tools, FAIRsharing, WorkflowHub and TeSS.</p>
-        <span class="svc-cta__go">Email elixir@ul.ie {{ arrow }}</span>
-      </a>
+          </article>
+          {%- endfor -%}
+        </div>
+      </details>
+      {%- endif -%}
+      {%- endfor -%}
     </div>
+
+    <p class="svc-empty" id="svc-empty" hidden>No matches. <button type="button" class="svc-clear" data-clear>Clear</button></p>
+
+    <p class="svc-foot">
+      <a href="https://elixir-europe.org/services" target="_blank" rel="noopener">All ELIXIR Europe services {{ arrow }}</a>
+      <a href="mailto:elixir@ul.ie?subject=Add%20a%20service">Missing a tool? Email us {{ arrow }}</a>
+    </p>
 
   </div>
 </section>

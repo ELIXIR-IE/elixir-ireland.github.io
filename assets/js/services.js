@@ -24,7 +24,7 @@
     var groups = Array.prototype.slice.call(root.querySelectorAll('.svc-group'));
     var segBtns = Array.prototype.slice.call(root.querySelectorAll('.svc-seg__btn'));
     var chips = Array.prototype.slice.call(root.querySelectorAll('.svc-chip'));
-    var areaLinks = Array.prototype.slice.call(root.querySelectorAll('.svc-areas__link'));
+    var wasFiltered = false;
 
     var state = { q: '', listing: 'all', types: [], inst: '' };
 
@@ -79,16 +79,18 @@
         c.hidden = !ok;
         if (ok) shown++;
       });
+      var filtered = isFiltered();
       groups.forEach(function (g) {
         var visible = g.querySelectorAll('.svc-card:not([hidden])').length;
-        g.hidden = visible === 0;
-        var link = root.querySelector('.svc-areas__link[data-area="' + g.dataset.area + '"]');
-        if (link) {
-          link.classList.toggle('is-empty', visible === 0);
-          var n = link.querySelector('.svc-areas__n');
-          if (n) n.textContent = visible;
-        }
+        var n = g.querySelector('.svc-group__n');
+        if (n) n.textContent = filtered ? visible : n.dataset.total;
+        // Sections start closed. While searching/filtering, open the ones with
+        // matches and hide the rest; when cleared, close them all again.
+        g.hidden = filtered && visible === 0;
+        if (filtered) g.open = visible > 0;
+        else if (wasFiltered) g.open = false;
       });
+      wasFiltered = filtered;
 
       segBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.dataset.listing === state.listing));
@@ -97,10 +99,9 @@
         ch.setAttribute('aria-pressed', String(state.types.indexOf(ch.dataset.type) !== -1));
       });
 
-      var filtered = isFiltered();
       countEl.textContent = filtered
-        ? 'Showing ' + shown + ' of ' + cards.length + ' services'
-        : cards.length + ' services, grouped by research area';
+        ? shown + ' of ' + cards.length + ' services'
+        : cards.length + ' services';
       clearBtn.hidden = !filtered;
       emptyEl.hidden = shown !== 0;
       writeUrl();
@@ -152,6 +153,8 @@
     // In-page jumps (featured tiles, area links) must not be treated as SPA page loads.
     function scrollToEl(el) {
       if (!el) return;
+      var grp = el.closest('details');
+      if (grp) grp.open = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -167,14 +170,6 @@
           void card.offsetWidth; // restart the animation
           card.classList.add('is-flash');
         }
-      });
-    });
-
-    areaLinks.forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        scrollToEl(document.getElementById('area-' + a.dataset.area));
       });
     });
 
