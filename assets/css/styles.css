@@ -1636,60 +1636,189 @@ section {
   margin: 0;
 }
 
-/* Collaboration Category */
-.collaboration-category {
-  margin-bottom: 50px;
+/* ── Collaborations (About) ── */
+/* Partner cards carry the organisation's real logo above its name, like the
+   project cards on Our work; the industry block is one plain card with a
+   quiet contact line, kept distinct from the Get Involved band below it. */
+
+.collab-group {
+  margin-top: 40px;
 }
 
-.collaboration-category:last-child {
-  margin-bottom: 0;
-}
-
-.collaboration-category>h3 {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  margin-bottom: 25px;
+.collab-group__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1.35rem;
   font-weight: 700;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #f47d21;
+  color: #023452;
 }
 
-.collaboration-list {
+.collab-group__title svg {
+  flex-shrink: 0;
+  color: #f47920;
+}
+
+.collab-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-.collaboration-item {
-  padding: 25px;
-  background: white;
+.collab-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 26px;
+  background: #ffffff;
   border: 2px solid #e9ecef;
   border-radius: 12px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  text-decoration: none;
+  text-align: center;
   color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.collab-card:hover,
+.collab-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: #f47920;
+  box-shadow: 0 8px 24px rgba(244, 125, 33, 0.14);
+  color: inherit;
+  text-decoration: none;
+}
+
+.collab-card:focus-visible {
+  outline: 2px solid #023452;
+  outline-offset: 3px;
+}
+
+/* One fixed-height strip for every logo, so titles line up across a row */
+.collab-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  margin-bottom: 18px;
+}
+
+.collab-card__logo img {
+  display: block;
+  max-width: min(100%, 260px);
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Solid or heavy marks (the EU flag, EOSC.ie) read larger than line logos at
+   the same size; this evens them out */
+.collab-card__logo--compact img {
+  max-width: min(100%, 210px);
+  max-height: 54px;
+}
+
+.collab-card__body {
   display: block;
 }
 
-.collaboration-item:hover {
-  border-color: #f47d21;
-  box-shadow: 0 6px 20px rgba(244, 125, 33, 0.12);
-  transform: translateX(8px);
-  text-decoration: none;
+.collab-card h4,
+.collab-industry h4 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #023452;
 }
 
-.collaboration-item h4 {
-  font-size: 1.2rem;
-  color: #2c3e50;
-  margin: 0 0 10px 0;
-  font-weight: 600;
-}
-
-.collaboration-item p {
-  color: #6c757d;
+.collab-card p,
+.collab-industry__area p {
   margin: 0;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #6c757d;
+}
+
+.collab-industry {
+  background: #ffffff;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+}
+
+.collab-industry__areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px;
+}
+
+.collab-industry__area {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.collab-industry__icon {
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(244, 121, 32, 0.1);
+  color: #f47920;
+}
+
+.collab-industry__contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid #e9ecef;
+  color: #495057;
+}
+
+.collab-industry__contact svg {
+  flex-shrink: 0;
+  color: #f47920;
+}
+
+.collab-industry__contact a {
+  font-weight: 700;
+  color: #023452;
+}
+
+@media (max-width: 900px) {
+  .collab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .collab-card {
+    padding: 24px 20px;
+  }
+
+  .collab-industry__areas {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .collab-industry__contact {
+    padding: 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-card {
+    transition: none;
+  }
+
+  .collab-card:hover,
+  .collab-card:focus-visible {
+    transform: none;
+  }
 }
 
 /* Call to Action Section */

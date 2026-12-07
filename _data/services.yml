@@ -614,7 +614,6 @@ services:
     institutes: [ichec]
     role: operated
     logo: ichec.jpg
-    links: { tess: "ICHEC" }
 
   # ── Platforms & standards ───────────────────────────────────────────────
   - id: snakemake-aws-batch-flex
