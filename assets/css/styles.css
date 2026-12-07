@@ -4132,3 +4132,175 @@ a.onb-path__cta:hover {
   color: #023452;
   font-variant-numeric: tabular-nums;
 }
+
+/* ── National survey (Our work) ── */
+/* The stats band and the dashboard / report link cards in #national-survey.
+   The cards copy .feature-card's border, radius and hover lift so the section
+   sits with the rest of the page; the call to action copies .btn-primary. */
+
+.survey-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 30px 0 0;
+  padding: 26px 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #023452 0%, #034a73 100%);
+}
+
+.survey-stats__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.survey-stats__item + .survey-stats__item {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.survey-stats__item svg {
+  margin-bottom: 8px;
+  color: #f47920;
+}
+
+.survey-stats__value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.survey-stats__label {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.survey-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.survey-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 30px;
+  background: #ffffff;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.survey-card:hover,
+.survey-card:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(244, 125, 33, 0.15);
+  border-color: #f47920;
+  color: inherit;
+  text-decoration: none;
+}
+
+.survey-card:focus-visible {
+  outline: 2px solid #023452;
+  outline-offset: 3px;
+}
+
+.survey-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: rgba(244, 121, 32, 0.1);
+  color: #f47920;
+}
+
+.survey-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #023452;
+}
+
+.survey-card p {
+  flex-grow: 1;
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #6c757d;
+}
+
+.survey-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 2px solid #f47920;
+  border-radius: 8px;
+  background: #f47920;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.survey-card:hover .survey-card__cta,
+.survey-card:focus-visible .survey-card__cta {
+  background: #ffffff;
+  color: #f47920;
+}
+
+.survey-note {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+@media (max-width: 768px) {
+  .survey-stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 22px;
+    padding: 22px 6px;
+  }
+
+  .survey-stats__item:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .survey-stats__value {
+    font-size: 2rem;
+  }
+
+  .survey-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .survey-card {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .survey-card,
+  .survey-card__cta {
+    transition: none;
+  }
+
+  .survey-card:hover,
+  .survey-card:focus-visible {
+    transform: none;
+  }
+}
