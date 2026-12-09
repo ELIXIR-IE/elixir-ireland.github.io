@@ -1,0 +1,15 @@
+💻 Do you build, maintain or contribute to 𝗯𝗶𝗼𝗶𝗻𝗳𝗼𝗿𝗺𝗮𝘁𝗶𝗰𝘀 𝘀𝗼𝗳𝘁𝘄𝗮𝗿𝗲 in Ireland? We want to hear from you.
+
+𝗘𝗟𝗜𝗫𝗜𝗥 𝗜𝗿𝗲𝗹𝗮𝗻𝗱 launched a new survey at 𝗩𝗜𝗕𝗘 𝟮𝟬𝟮𝟲 at DCU to map the software development expertise that already exists across the island.
+
+The aim: make that expertise visible, help students and early-career researchers find collaborators and mentors, and strengthen links across institutions and software communities. Results will also inform a potential public expertise directory.
+
+Bioconductor, nf-core, Nextflow, Galaxy, R and Python packages, pipelines and workflows all count. So do documentation, testing and UI/UX design. Projects don't need to be published or actively maintained.
+
+⏱️ 3 to 5 minutes. Closes 𝗙𝗿𝗶𝗱𝗮𝘆 𝟮𝟮 𝗝𝗮𝗻𝘂𝗮𝗿𝘆 𝟮𝟬𝟮𝟳. Please share with your colleagues and networks.
+
+🔗 https://forms.gle/ug4f7nZfwDufLEuUA
+
+More details: https://elixir-ireland.ie/news/bioinformatics-software-expertise-survey/
+
+#ELIXIRIreland #Bioinformatics #ResearchSoftware #OpenSource #nfcore #Bioconductor

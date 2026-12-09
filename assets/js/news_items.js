@@ -1,5 +1,12 @@
 const newsItems = [
   {
+    title: "Mapping bioinformatics software development expertise in Ireland",
+    date: "2026-12-09",
+    summary: "Launched at VIBE 2026, a new ELIXIR Ireland survey maps who builds and maintains reusable bioinformatics software, packages, pipelines and workflows across Ireland. It takes 3 to 5 minutes and closes Friday 22 January 2027.",
+    image: "/assets/images/bioinformatics-software-expertise-survey.svg",
+    link: "/news/bioinformatics-software-expertise-survey/"
+  },
+  {
     title: "FE-EOSC.IE advances Ireland's journey towards the EOSC Federation",
     date: "2026-11-30",
     summary: "The EOSC Gravity funded FE-EOSC.IE project has delivered a Project Charter for a candidate Irish EOSC Node, with ELIXIR Ireland leading the charter use cases. Story by Gavin Farrell (ELIXIR Ireland, UL), published by the EOSC Association.",
