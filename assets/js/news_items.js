@@ -1,8 +1,15 @@
 const newsItems = [
   {
+    title: "Cathal Seoighe leads AIM2ACT, a new MSCA COFUND doctoral programme at the University of Galway",
+    date: "2026-12-12",
+    summary: "AIM2ACT (AI and Modelling to Accelerate Cellular Therapeutics), led by Prof. Cathal Seoighe at the University of Galway, was selected in the Horizon Europe 2026 MSCA COFUND call. It will train 30 doctoral candidates in AI and computational modelling for advanced cellular therapies, from September 2027.",
+    image: "/assets/images/aim2act-galway-2026.webp",
+    link: "/news/aim2act-galway-msca-cofund/"
+  },
+  {
     title: "Maria Doyle co-leads BITS, a new project making Bioconductor training easier to find",
     date: "2026-12-12",
-    summary: "BITS (Bioconductor into TeSS and Beyond), led by Phil Reed (University of Manchester), will automate how Bioconductor training is collected into TeSS. ELIXIR Ireland's Maria Doyle (UL) is International Project Co-Lead. The kick-off is online on Monday 14 December.",
+    summary: "BITS (Bioconductor into TeSS and Beyond), led by Phil Reed (ELIXIR-UK), will automate how Bioconductor training is collected into TeSS. ELIXIR Ireland's Maria Doyle (UL) is International Project Co-Lead. The kick-off is online on Monday 14 December.",
     image: "/assets/images/bits-bioconductor-tess.svg",
     link: "/news/bits-bioconductor-tess/"
   },
