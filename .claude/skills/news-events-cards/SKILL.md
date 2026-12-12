@@ -163,8 +163,13 @@ Treat these as hard rules:
   as the project or institution states them, and give a node affiliation
   where he asks for it (e.g. "Phil Reed (ELIXIR-UK)"). Never claim an
   ELIXIR Ireland role (training delivery, support) that no source states.
-  Leave out unconfirmed figures (e.g. a grant total quoted only by a
-  consultancy) and figures from internal reports.
+  Leave out figures from internal reports.
+- **Money: state the headline programme value plainly**, e.g. "AIM2ACT
+  is a €10.5 million programme", using the figure the user gives or the
+  project announces. Don't break it down into EU contribution and
+  co-funding, and don't write source asides such as "according to its
+  CORDIS record". If sources disagree on the total, ask the user rather
+  than picking one.
 
 Grep your page for `—` and off-palette hex codes before shipping.
 
