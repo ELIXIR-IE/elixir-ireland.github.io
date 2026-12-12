@@ -133,11 +133,25 @@ text-forward format):
   For an event, the date is usually worth including as its own compact line
   (icon + short date string), since that's the second most-scanned fact
   after the headline.
-- Small `ELIXIR Ireland` wordmark/lockup in a corner so the image is
-  identifiable even reposted out of context.
-- One simple central motif in the same style as the card-icon recipe
-  (play-button, location pin, linked nodes, badge — whatever fits) built
-  from basic shapes, not a stock photo pasted in.
+- Use flat navy `#023452` and flat orange `#f47920` for panels, pills and
+  headline text, not the lighter gradient stops (rejected in October 2026).
+- **Real logos, not a generic wordmark or abstract motif** (site owner,
+  December 2026: generic motifs looked "too samey"). Put a navy band at the
+  top with the ELIXIR Ireland logo (`assets/images/ELIXIR-IE_logo.png`,
+  white text, crop the alpha bbox) and any partner node logo (e.g.
+  `assets/images/partners/elixir-uk-white.svg`), divided by a thin
+  translucent line. Put project logos (e.g. Bioconductor, TeSS) in a navy
+  band at the bottom. Model:
+  `linkedin_posts/20261212-bits-bioconductor-tess/linkedin-image.png`.
+- **Spotlight a person** with a white card: photo at its own aspect ratio
+  (never cropped), name, role and institution. Then the date in one orange
+  pill for events.
+- Only fall back to a basic-shapes motif in the card-icon style when there
+  are no real logos or photos to use.
+- **@mentions:** write them as `@Name` in `post.txt`, and tell the user
+  they must delete and retype each one in LinkedIn's composer, picking the
+  person or page from the dropdown. Pasted `@Name` text does not create a
+  tag.
 - If the item's existing asset is a real photo (not a generated icon) and
   it's good quality, you may use it as a background treatment (e.g.
   darkened/gradient-overlaid, motif dropped on top) instead of inventing an

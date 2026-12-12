@@ -111,17 +111,91 @@ title: Story Title - ELIXIR Ireland
 description: One single-line description (front matter must stay single-line, see scripts/validate_front_matter.py).
 ---
 ```
-Then write the body content below the front matter, following the
-markup patterns in an existing `news/<slug>/index.html` (e.g.
-`news/lars-jermiin-rdm-coordinator/index.html`). Point the news_items.js
-`link` at `/news/<slug>/`.
+Then write the body content below the front matter. Use
+`news/bits-bioconductor-tess/index.html` as the model: it is the
+approved length and layout (December 2026). Older story pages are longer
+than the site owner now wants, so don't copy their length or button rows.
+Point the news_items.js `link` at `/news/<slug>/`.
 
-## 5. No real photo? Generate a matching SVG icon
+### 4a. Story page house style (site owner's rules, December 2026)
 
-The site has an established house style for icon-only news/event cards
-(no stock photo). Reuse it rather than inventing a new look. See
-`assets/images/qub-joins-elixir-uk.svg` and
-`assets/images/elixir-ie-uk-webinars.svg` as reference templates.
+The site owner has rejected story pages for being wordy several times.
+Treat these as hard rules:
+
+- **Orange title (`<h1>`): short.** Aim for 40–70 characters, never a
+  full sentence with a trailing clause. Lead with the angle he asks for,
+  e.g. "ELIXIR Ireland's Maria Doyle co-leads BITS" or "University of
+  Galway leads AIM2ACT, a new MSCA doctoral programme". When he says not to
+  name a person in a title, lead with the institution. Use the same title in
+  `news_items.js`.
+- **Grey subtitle (`<p class="lead">`): one short line, about 6–12
+  words.** No second sentence, no `<br />`, and don't repeat the title.
+  Example: "Making Bioconductor training easier to find, with ELIXIR-UK."
+- **Body: tight and easy to digest.** One or two short paragraphs, then at
+  most three short bullets. No team rosters, no "why this matters"
+  sections, no thanks paragraph, no agenda tables, and no event boxes
+  inside a news story. Give an event as one sentence (date, time, one
+  inline link to the agenda or registration).
+- **Links inline.** Link key items in the text (project site, funder,
+  announcement, CORDIS record, agenda doc).
+- **Buttons: two at most**, side by side in one row, in varied brand
+  styles: one navy (`class="btn btn-primary" style="background: #023452;
+  border-color: #023452;"`) and one orange (`btn btn-primary`). Then
+  `&larr; Back to News` as a plain text link **on its own** at the very
+  end, above a thin `#e9ecef` rule. Never put Back to News in the button
+  row.
+- **Spotlight box:** photo at its own aspect ratio (`height: auto`, never
+  cropped), name, and one line of role. Don't add biography sentences
+  (earlier workshops, videos and so on) unless asked.
+- **Facts only.** Take facts from official sources (the project's own
+  site, the funder, CORDIS, Research Ireland). Put people's roles exactly
+  as the project or institution states them, and give a node affiliation
+  where he asks for it (e.g. "Phil Reed (ELIXIR-UK)"). Never claim an
+  ELIXIR Ireland role (training delivery, support) that no source states.
+  Leave out unconfirmed figures (e.g. a grant total quoted only by a
+  consultancy) and figures from internal reports.
+
+Grep your page for `—` and off-palette hex codes before shipping.
+
+## 5. Card images: real photos and logos first
+
+The site owner said cards built from the generic SVG template (banner,
+abstract icon, headline) looked "too samey" on the News page, and asked
+for real logos (TeSS, Bioconductor, partner nodes and so on). Prefer this
+order:
+
+1. **Person + logos layout (approved, "the Cathal example is good").**
+   1200×630, rendered from a self-contained HTML file to WebP. Put the
+   person's photo on the left at its own aspect ratio, never cropped. On
+   the right, put the institution or project logo, a big navy project
+   name, the full title and one orange pill (e.g. "Co-led by Maria Doyle
+   (UL)"). Models: `assets/images/aim2act-galway-2026.webp`,
+   `assets/images/bits-bioconductor-tess.webp`.
+2. **Event cards:** the same layout with a calendar date block (orange
+   day bar, big navy date number) in place of the photo. Model:
+   `assets/images/bits-kickoff-2026.webp`.
+3. **Partner logos with white text** (ELIXIR Ireland, ELIXIR-UK,
+   Bioconductor, ELIXIR TeSS) go in a full-width navy `#023452` band
+   across the bottom, with a thin translucent divider between the node
+   logos and the project logos. In the repo:
+   `assets/images/ELIXIR-IE_logo.png` (white text; crop the alpha bbox,
+   roughly `(71,131,407,360)`) and
+   `assets/images/partners/elixir-uk-white.svg`. Fetch other project
+   logos from the project's own site into a fresh scratch folder, check
+   the SVGs for scripts, and rasterise them into the card. Don't redraw an
+   organisation's logo by hand. If no official file is available, use a
+   plain text placeholder tile and say so.
+
+Render with headless Chrome at a taller window than the target, then crop
+(see the LinkedIn skill's gotcha), save as WebP, and look at the result.
+
+### 5b. Fallback only: generic SVG icon
+
+Use this only when there is no photo and no usable logo, and vary the
+motif from recent cards. See `assets/images/qub-joins-elixir-uk.svg` and
+`assets/images/elixir-ie-uk-webinars.svg` as reference templates. Don't
+put `filter="url(#shadow)"` on small shapes: the filter region shows as a
+pale hard-edged box.
 
 Recipe (1200×630 viewBox, matches card aspect ratio):
 - Brand colours: navy `#023452` → `#0a5f8f` gradient; orange `#f47920` →
