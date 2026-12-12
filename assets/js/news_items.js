@@ -2,7 +2,7 @@ const newsItems = [
   {
     title: "University of Galway leads AIM2ACT, a new MSCA doctoral programme",
     date: "2026-12-12",
-    summary: "AIM2ACT (AI and Modelling to Accelerate Cellular Therapeutics), led by Prof. Cathal Seoighe at the University of Galway, was selected in the Horizon Europe 2026 MSCA COFUND call. It will train 30 doctoral candidates in AI and computational modelling for advanced cellular therapies, from September 2027.",
+    summary: "AIM2ACT (AI and Modelling to Accelerate Cellular Therapeutics), a €10.5 million programme led by Prof. Cathal Seoighe at the University of Galway, was selected in the Horizon Europe 2026 MSCA COFUND call. It will train 30 doctoral candidates in AI and computational modelling for advanced cellular therapies, from September 2027.",
     image: "/assets/images/aim2act-galway-2026.webp",
     link: "/news/aim2act-galway-msca-cofund/"
   },
