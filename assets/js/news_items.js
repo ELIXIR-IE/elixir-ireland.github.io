@@ -9,7 +9,7 @@ const newsItems = [
   {
     title: "ELIXIR Ireland's Maria Doyle co-leads BITS",
     date: "2026-12-12",
-    summary: "A new ELIXIR-UK and ELIXIR Ireland project, led by Phil Reed (ELIXIR-UK) and co-led by Maria Doyle (UL), will bring Bioconductor training into TeSS automatically. Kick-off online on Monday 14 December.",
+    summary: "BITS, funded by the UK Research Software Maintenance Fund, will bring Bioconductor training into TeSS automatically. It is led by Phil Reed (ELIXIR-UK) with Maria Doyle (UL) as International Project Co-Lead. Kick-off online on Monday 14 December.",
     image: "/assets/images/bits-bioconductor-tess.webp",
     link: "/news/bits-bioconductor-tess/"
   },

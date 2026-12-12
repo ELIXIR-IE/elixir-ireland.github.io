@@ -131,11 +131,22 @@ Treat these as hard rules:
 - **Grey subtitle (`<p class="lead">`): one short line, about 6–12
   words.** No second sentence, no `<br />`, and don't repeat the title.
   Example: "Making Bioconductor training easier to find, with ELIXIR-UK."
-- **Body: tight and easy to digest.** One or two short paragraphs, then at
-  most three short bullets. No team rosters, no "why this matters"
-  sections, no thanks paragraph, no agenda tables, and no event boxes
-  inside a news story. Give an event as one sentence (date, time, one
-  inline link to the agenda or registration).
+- **Body: medium length, easy to scan. Cut padding, never the facts.**
+  The site owner first called a story far too wordy, then said the cut-down
+  version lost too much (the funding information). Aim for the middle:
+  - an opening paragraph on what it is and does, plus up to three short
+    bullets;
+  - one or two small `<h2>` sections (navy, `font-size: 1.2rem`), e.g.
+    "Funding and team" and "Kick-off meeting";
+  - **always keep:** the funder and programme or round, official amounts,
+    start and end dates, who leads, the team or partners (one sentence is
+    enough), and event essentials (date, time, short agenda as a bulleted
+    list, how to join);
+  - **cut:** "why this matters" sections, repeated thanks paragraphs,
+    "we are delighted" framing, long biographies, and boxed event panels
+    or tables inside a news story.
+  Each paragraph should be two or three sentences. The BITS story is the
+  model for the right length.
 - **Links inline.** Link key items in the text (project site, funder,
   announcement, CORDIS record, agenda doc).
 - **Buttons: two at most**, side by side in one row, in varied brand
