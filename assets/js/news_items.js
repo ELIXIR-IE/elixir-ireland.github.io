@@ -1,5 +1,12 @@
 const newsItems = [
   {
+    title: "Maria Doyle co-leads BITS, a new project making Bioconductor training easier to find",
+    date: "2026-12-12",
+    summary: "BITS (Bioconductor into TeSS and Beyond), led by Phil Reed (University of Manchester), will automate how Bioconductor training is collected into TeSS. ELIXIR Ireland's Maria Doyle (UL) is International Project Co-Lead. The kick-off is online on Monday 14 December.",
+    image: "/assets/images/bits-bioconductor-tess.svg",
+    link: "/news/bits-bioconductor-tess/"
+  },
+  {
     title: "Mapping bioinformatics software development expertise in Ireland",
     date: "2026-12-09",
     summary: "Launched at VIBE 2026, a new ELIXIR Ireland survey maps who builds and maintains reusable bioinformatics software, packages, pipelines and workflows across Ireland. It takes 3 to 5 minutes and closes Friday 22 January 2027.",

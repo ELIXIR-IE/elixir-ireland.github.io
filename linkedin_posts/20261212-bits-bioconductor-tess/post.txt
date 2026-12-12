@@ -1,0 +1,13 @@
+🤝 A new 𝗘𝗟𝗜𝗫𝗜𝗥 𝗜𝗿𝗲𝗹𝗮𝗻𝗱 and 𝗘𝗟𝗜𝗫𝗜𝗥-𝗨𝗞 collaboration will make 𝗕𝗶𝗼𝗰𝗼𝗻𝗱𝘂𝗰𝘁𝗼𝗿 𝘁𝗿𝗮𝗶𝗻𝗶𝗻𝗴 easier to find.
+
+BITS (Bioconductor into TeSS and Beyond) is one of 19 projects funded in Round 2 of the Research Software Maintenance Fund, run by the Institute for Research Software with support from UKRI.
+
+It will automate how Bioconductor training materials and events are collected into TeSS, the ELIXIR training registry, using Bioschemas and JSON-LD. That means less manual curation, and an approach other training communities can reuse.
+
+🌟 Spotlight: @Maria Doyle, ELIXIR Ireland Training Coordinator at the University of Limerick (UL), is 𝗜𝗻𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝗼𝗻𝗮𝗹 𝗣𝗿𝗼𝗷𝗲𝗰𝘁 𝗖𝗼-𝗟𝗲𝗮𝗱, working with Project Lead @Phil Reed and the TeSS team at the University of Manchester. It builds on our ongoing work with @ELIXIR UK.
+
+📅 Kick-off: Monday 14 December, 13:00–16:00 UTC, online. Trainers and other training communities are welcome for all or part of it.
+
+🔗 https://elixir-ireland.ie/news/bits-bioconductor-tess/
+
+#ELIXIRIreland #Bioconductor #FAIRdata #ResearchSoftware #Bioinformatics #TeSS

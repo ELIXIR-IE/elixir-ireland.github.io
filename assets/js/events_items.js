@@ -1,5 +1,14 @@
 const eventsItems = [
   {
+    title: "BITS project kick-off: Bioconductor into TeSS and Beyond",
+    date: "2026-12-14",
+    location: "Online via Zoom",
+    summary: "Kick-off for BITS, a Research Software Maintenance Fund project co-led by ELIXIR Ireland's Maria Doyle (UL) to automate FAIR metadata for Bioconductor training in TeSS. Monday 14 December, 13:00–16:00 UTC, with guest speakers from other training communities. Join for all or part, and register by adding your name to the agenda document.",
+    image: "/assets/images/bits-kickoff-2026.svg",
+    link: "https://elixirtess.github.io/bits/events",
+    registrationLink: "https://docs.google.com/document/d/1ImUAK7o8GzrU3YVix7ofQSEDB33d7ujWai_9H2EK0_E/edit?usp=sharing"
+  },
+  {
     title: "ELIXIR Ireland Onboarding Session",
     date: "2026-10-22",
     location: "Online via Microsoft Teams",
